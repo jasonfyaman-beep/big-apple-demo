@@ -655,10 +655,9 @@ const heroIn = () => {
 };
 const intro = document.getElementById("intro");
 let seen = false; try { seen = sessionStorage.getItem("ba-intro") === "1"; } catch (e) {}
+{ const h = Math.floor(now()); document.getElementById("hello").textContent = h >= 5 && h < 11 ? "Good morning." : h >= 11 && h < 14 ? "Lunch is on." : "Griddle's on at 6 AM."; }
 if (!reduce && !document.hidden && window.gsap && !seen && params.get("from") !== "table") {
   try { sessionStorage.setItem("ba-intro", "1"); } catch (e) {}
-  const h = Math.floor(now());
-  document.getElementById("hello").textContent = h >= 5 && h < 11 ? "Good morning." : h >= 11 && h < 14 ? "Lunch is on." : "Griddle's on at 6 AM.";
   intro.classList.remove("gone"); document.body.classList.add("locked");
   const yolk = document.getElementById("yolk");
   const cover = () => Math.hypot(innerWidth, innerHeight) * 1.15 / yolk.offsetWidth;
