@@ -679,6 +679,17 @@ if (!reduce && !document.hidden && window.gsap && !seen && params.get("from") !=
     .to(intro, {backgroundColor:"rgba(255,250,240,0)", duration:.25}, "-=.3");
   const skip = () => tl.progress(1);
   intro.addEventListener("click", skip); addEventListener("keydown", skip, {once:true});
+} else if (reduce && !document.hidden && window.gsap && !seen && params.get("from") !== "table") {
+  /* reduced motion: the same egg, told with fades only. No shaking, no zoom. */
+  try { sessionStorage.setItem("ba-intro", "1"); } catch (e) {}
+  intro.classList.remove("gone");
+  gsap.set(["#white", "#yolk"], {xPercent:-50, yPercent:-50});
+  const tl = gsap.timeline({onComplete: () => intro.classList.add("gone")});
+  tl.from("#eggBody, #hello", {opacity:0, duration:.35})
+    .to("#eggBody, #eggShadow", {opacity:0, duration:.4}, "+=.45")
+    .to(["#white", "#yolk"], {opacity:1, duration:.4}, "<")
+    .to(intro, {opacity:0, duration:.5}, "+=.55");
+  intro.addEventListener("click", () => tl.progress(1));
 } else heroIn();
 }
 </script>
