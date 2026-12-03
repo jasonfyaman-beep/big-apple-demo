@@ -241,6 +241,28 @@ body.locked{overflow:hidden}
   .pbar{display:block}
   .plan li{grid-template-columns:48px minmax(0,1fr) auto}.plan li img{width:48px;height:48px}
 }
+@media (pointer:coarse){
+  a.link{display:inline-flex;align-items:center;min-height:40px}
+  footer a{display:inline-block;padding:12px 0;margin:-12px 0}
+  .logo{min-height:40px}
+}
+@media (max-width:900px){
+  /* phones and tablets: title first, then the pan, then the choices */
+  .omelet .grid{display:flex;flex-direction:column;gap:0}
+  .omelet .picker{display:contents}
+  .omelet .picker>*{order:1}
+  .omelet #h-om{order:-2}.omelet #h-om+.sec-lede{order:-1}
+  .omelet .pan{order:0;margin:28px auto 8px}
+}
+@media (max-width:380px){
+  .hero h1{font-size:min(74px,23vw)}
+  .sec-title,.office .sec-title{font-size:min(52px,15.5vw)}
+}
+@media (max-width:340px){
+  .logo .lw{display:none}
+  .logo{min-width:40px}
+  .locs button{padding:0 9px;font-size:13px}
+}
 @media (prefers-reduced-motion:reduce){
   .lid,.dish img,.btn,.meal .pill{transition:none}
 }
@@ -273,7 +295,7 @@ body.locked{overflow:hidden}
 </div>
 
 <header class="top" id="top">
-  <a class="logo" href="#" aria-label="Big Apple Restaurant, top of page"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="38" r="20" fill="#d62718"/><path d="M33 19c4-8 12-9 16-7-3 6-9 8-16 7z" fill="#2f8f3a"/><path d="M31 21c0-4-1-7-3-9" stroke="#1c1406" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Big Apple</a>
+  <a class="logo" href="#" aria-label="Big Apple Restaurant, top of page"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="38" r="20" fill="#d62718"/><path d="M33 19c4-8 12-9 16-7-3 6-9 8-16 7z" fill="#2f8f3a"/><path d="M31 21c0-4-1-7-3-9" stroke="#1c1406" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span class="lw">Big Apple</span></a>
   <nav class="nav" aria-label="Sections"><a href="#menu">Menu</a><a href="#omelet">Build an omelet</a><a href="#office">Office breakfast</a><a href="#visit">Visit</a></nav>
   <div class="locs" role="group" aria-label="Your location"><button type="button" data-loc="shrewsbury" aria-pressed="true">Shrewsbury</button><button type="button" data-loc="marlborough" aria-pressed="false">Marlborough</button></div>
   <a class="btn sm order" href="#">Order pickup</a>

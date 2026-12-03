@@ -18,9 +18,9 @@ body{margin:0;background:var(--yolk);color:var(--ink);font:400 17px/1.5 "Figtree
 main{width:min(560px,100% - 36px);margin:0 auto;padding:calc(26px + env(safe-area-inset-top)) 0 calc(40px + env(safe-area-inset-bottom))}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:10px}
-.brand{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.brand{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:center;font-weight:700}
 .brand b{font-family:"Bowlby",Impact,sans-serif;font-weight:400;font-size:21px}
-h1{font-family:"Bowlby",Impact,sans-serif;font-weight:400;font-size:clamp(54px,15vw,84px);line-height:.88;margin:30px 0 14px}
+h1{font-family:"Bowlby",Impact,sans-serif;font-weight:400;font-size:min(84px,calc((100vw - 36px) / 6.9));line-height:.88;margin:30px 0 14px}
 .lede{margin:0 0 22px;font-weight:500}
 .locs{display:inline-flex;padding:4px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;margin-bottom:18px}
 .locs button{min-height:40px;padding:0 16px;border:0;border-radius:10px;background:none;font:800 15px/1 "FigtreeB",sans-serif;cursor:pointer}
@@ -41,6 +41,7 @@ h1{font-family:"Bowlby",Impact,sans-serif;font-weight:400;font-size:clamp(54px,1
 .toast{visibility:hidden;position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,140%);padding:12px 18px;border-radius:10px;background:var(--ink);color:var(--yolk);font-weight:800;transition:transform .5s var(--ease);white-space:nowrap}
 .toast.on{visibility:visible;transform:translate(-50%,0)}
 footer{margin-top:28px;font-size:13px;text-align:center}
+@media (pointer:coarse){.brand a,footer a{display:inline-block;padding:12px 4px;margin:-12px -4px}}
 @media (max-width:380px){.dishes{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
