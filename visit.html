@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find us | Big Apple Restaurant, Shrewsbury and Marlborough</title>
+<meta name="description" content="Big Apple's two kitchens: 378 Maple Ave, Shrewsbury and 890 Boston Post Rd E, Marlborough. Map, hours and one-tap directions.">
+<meta name="theme-color" content="#ffc72c">
+<link rel="preload" href="fonts/bowlby.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Find us: a diner place setting. The map is the plate, fork on the left, knife on the right, a fried egg on the rim.
+   Switching kitchens spins the plate round to the other one. */
+@font-face{font-family:"Bowlby";src:url(fonts/bowlby.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"FigtreeB";src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{
+  --yolk:#ffc72c;--yolk-soft:#fff4cf;--ink:#1c1406;--ink-2:#5a4a2e;--line:rgba(28,20,6,.14);
+  --red:#d62718;--red-hi:#b81f12;--leaf:#2f8f3a;
+  --big:"Bowlby","Arial Black",Impact,sans-serif;--sans:"FigtreeB",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--gut:clamp(18px,4.5vw,64px);
+}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--yolk)}
+body{font:400 17px/1.55 var(--sans);color:var(--ink);background:var(--yolk);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1240px,100% - 2*var(--gut));margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border:2.5px solid var(--ink);border-radius:10px;background:var(--red);color:#fff;font:800 17px/1 var(--sans);white-space:nowrap;cursor:pointer;box-shadow:0 4px 0 var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s,background .2s}
+.btn:hover{background:var(--red-hi)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.light{background:#fff;color:var(--ink)}.btn.light:hover{background:var(--yolk-soft)}
+.btn.sm{min-height:42px;padding:0 16px;font-size:15px;border-width:2px;border-radius:8px;box-shadow:0 3px 0 var(--ink)}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px;padding-top:env(safe-area-inset-top)}
+.logo{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:var(--big);font-size:22px;text-decoration:none}
+.logo svg{width:28px;height:28px}
+.back{width:16px!important;height:16px!important}
+
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px 30px;padding:clamp(18px,4vw,40px) 0 0}
+h1{font:400 clamp(56px,9vw,128px)/.86 var(--big);letter-spacing:-.02em}
+.sub{margin-top:14px;font-weight:600;font-size:clamp(17px,1.5vw,20px)}
+.locs{display:inline-flex;padding:4px;border-radius:12px;border:2.5px solid var(--ink);background:#fff;box-shadow:0 4px 0 var(--ink)}
+.locs button{min-height:44px;padding:0 18px;border:0;border-radius:8px;background:none;font:400 17px/1 var(--big);color:var(--ink);cursor:pointer}
+.locs button[aria-pressed=true]{background:var(--ink);color:var(--yolk)}
+
+.table{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(30px,5vw,60px) 0 0}
+
+/* the place setting */
+.setting{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(6px,1.6vw,22px)}
+.utensil{width:clamp(30px,4vw,48px);height:auto;filter:drop-shadow(4px 6px 0 rgba(28,20,6,.18))}
+.plate{position:relative;aspect-ratio:1;border-radius:50%;padding:clamp(16px,3.4%,30px);
+  background:radial-gradient(circle,#fff 0 61%,#f3eee4 64%,#fff 70%,#fbf8f2 100%);
+  box-shadow:0 0 0 3px var(--ink),10px 14px 0 rgba(28,20,6,.22);transition:transform 1s var(--ease)}
+.plate.spin{transform:rotate(360deg)}
+.plate .map{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#efe6d2;box-shadow:inset 0 0 0 3px rgba(28,20,6,.18)}
+.plate iframe{position:absolute;inset:-12%;width:124%;height:124%;border:0;filter:sepia(.18) saturate(1.1);transition:opacity .35s}
+.plate.swap iframe{opacity:0}
+.egg{position:absolute;right:2%;top:4%;width:clamp(58px,9vw,96px);transform:rotate(-14deg);pointer-events:none;filter:drop-shadow(3px 5px 0 rgba(28,20,6,.16))}
+.tag{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);padding:6px 14px;border:2px solid var(--ink);border-radius:8px;background:#fff;font:400 16px/1.2 var(--big);white-space:nowrap;box-shadow:0 3px 0 var(--ink)}
+
+/* the order slip */
+.slip{position:relative;background:#fff;border:2.5px solid var(--ink);border-radius:8px;padding:22px clamp(18px,2.6vw,30px) 26px;box-shadow:8px 10px 0 rgba(28,20,6,.2)}
+.slip-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+.slip-h b{font:400 26px/1 var(--big)}
+.slip-h span{font-weight:700;font-size:14px;color:var(--ink-2)}
+.st{display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:8px 14px;border-radius:6px;background:var(--yolk-soft);font-weight:800;font-size:16px}
+.dot{width:10px;height:10px;border-radius:50%;background:#8a7a5e}
+.dot.open{background:var(--leaf);box-shadow:0 0 0 4px rgba(47,143,58,.2)}
+.addr{margin-top:16px;font:400 clamp(22px,2.2vw,28px)/1.15 var(--big)}
+.note{margin-top:6px;color:var(--ink-2);font-weight:600}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:14px}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;background:none;border:0;font-size:16px;cursor:pointer;color:var(--ink);padding:0}
+.hrs{margin-top:10px;font-weight:600;color:var(--ink-2)}
+.go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.go a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:74px;border:2px solid var(--ink);border-radius:10px;background:#fff;text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 3px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .2s}
+.go a:hover{background:var(--yolk-soft)}.go a:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+.go svg{width:26px;height:26px}
+.order{width:100%;margin-top:18px}
+
+.both{margin-top:clamp(56px,8vw,96px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.both button{text-align:left;padding:18px 20px;border:2.5px solid var(--ink);border-radius:12px;background:rgba(255,255,255,.55);cursor:pointer;color:var(--ink);font:inherit;transition:background .2s}
+.both button:hover{background:#fff}
+.both button[aria-current=true]{background:#fff;box-shadow:0 4px 0 var(--ink)}
+.both b{display:block;font:400 22px/1.1 var(--big)}
+.both span{display:block;margin-top:4px;color:var(--ink-2);font-weight:600;font-size:15px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding:56px 0 calc(40px + env(safe-area-inset-bottom));font-size:14px;font-weight:600;color:var(--ink-2)}
+footer a{display:inline-block;padding:12px 0;margin:-12px 0}
+
+@media (max-width:900px){.table{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){
+  .top .btn{display:none}
+  .head{align-items:start}
+  .locs{width:100%}.locs button{flex:1}
+  .both{grid-template-columns:minmax(0,1fr)}
+  .setting{gap:4px}
+  .slip-h span{display:none}
+}
+@media (max-width:380px){h1{font-size:min(56px,16.5vw)}.locs button{padding:0 10px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){.plate{transition:none}.plate.spin{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="./"><svg class="back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="38" r="20" fill="#d62718"/><path d="M33 19c4-8 12-9 16-7-3 6-9 8-16 7z" fill="#2f8f3a"/><path d="M31 21c0-4-1-7-3-9" stroke="#1c1406" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Big Apple</a>
+    <a class="btn sm" id="topOrder" href="#" target="_blank" rel="noopener">Order pickup</a>
+  </header>
+
+  <main>
+    <div class="head">
+      <div>
+        <h1>Two kitchens.</h1>
+        <p class="sub">Both open every day, 6 AM to 2 PM. Pick yours.</p>
+      </div>
+      <div class="locs" role="group" aria-label="Which kitchen">
+        <button type="button" data-loc="shrewsbury" aria-pressed="true">Shrewsbury</button>
+        <button type="button" data-loc="marlborough" aria-pressed="false">Marlborough</button>
+      </div>
+    </div>
+
+    <div class="table">
+      <div class="setting">
+        <svg class="utensil" viewBox="0 0 40 260" aria-hidden="true"><path d="M6 6h4v52h4V6h4v52h4V6h4v52h4V6h4v58c0 12-6 18-11 20v166a6 6 0 0 1-12 0V84C11 82 6 76 6 64z" fill="#fff" stroke="#1c1406" stroke-width="3" stroke-linejoin="round"/></svg>
+        <div class="plate" id="plate">
+          <div class="map"><iframe id="map" title="Map of the Big Apple kitchen" src="about:blank" loading="eager" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <svg class="egg" viewBox="0 0 100 80" aria-hidden="true"><path d="M14 40c-8-16 8-34 30-32 14-10 40-6 46 10 10 12 4 34-14 38-8 14-36 18-48 6C14 60 6 52 14 40z" fill="#fff" stroke="#1c1406" stroke-width="3"/><circle cx="50" cy="40" r="17" fill="#ffb800" stroke="#1c1406" stroke-width="3"/><circle cx="44" cy="34" r="5" fill="#ffe38a"/></svg>
+          <span class="tag" id="tag">Shrewsbury</span>
+        </div>
+        <svg class="utensil" viewBox="0 0 40 260" aria-hidden="true"><path d="M14 6c14 6 20 30 20 70v40H22v136a6 6 0 0 1-12 0V12c0-4 2-7 4-6z" fill="#fff" stroke="#1c1406" stroke-width="3" stroke-linejoin="round"/></svg>
+      </div>
+
+      <section class="slip" aria-labelledby="slipName">
+        <div class="slip-h"><b id="slipName">Big Apple Shrewsbury</b><span>Order slip</span></div>
+        <span class="st"><i class="dot" id="dot"></i><span id="stText">Every day, 6 AM to 2 PM</span></span>
+        <p class="addr" id="addr"></p>
+        <p class="note" id="note"></p>
+        <div class="row"><a class="link" id="tel" href="#"></a><button class="link" type="button" id="copy">Copy address</button></div>
+        <p class="hrs">Every day, 6 AM to 2 PM.</p>
+        <div class="go">
+          <a id="gGoogle" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="#d62718" stroke="#1c1406" stroke-width="1.5"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>Google Maps</a>
+          <a id="gApple" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 21 3l-6 18-3-7z" fill="#1c1406"/></svg>Apple Maps</a>
+          <a id="gWaze" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c-5 0-8.5 3.3-8.5 7.5 0 1.6.6 3 1.5 4.2L4 19l3.6-1.4c1.3.6 2.8.9 4.4.9 5 0 8.5-3.2 8.5-7S17 4 12 4z" fill="none" stroke="#1c1406" stroke-width="2"/><circle cx="9.3" cy="10.5" r="1.1" fill="#1c1406"/><circle cx="14.7" cy="10.5" r="1.1" fill="#1c1406"/></svg>Waze</a>
+        </div>
+        <a class="btn order" id="order" href="#" target="_blank" rel="noopener">Order pickup from Shrewsbury</a>
+      </section>
+    </div>
+
+    <div class="both" id="both"></div>
+  </main>
+
+  <footer>
+    <a href="./">Back to the menu</a>
+    <span>Concept site for Big Apple Restaurant.</span>
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+{
+const {LOC, HOURS, TZ} = window.BA, $ = q => document.querySelector(q);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const q = encodeURIComponent;
+const params = new URLSearchParams(location.search);
+let loc = params.get("loc") in LOC ? params.get("loc") : (() => { try { return localStorage.getItem("ba-loc") || "shrewsbury"; } catch (e) { return "shrewsbury"; } })();
+if (!(loc in LOC)) loc = "shrewsbury";
+
+const embed = l => `https://maps.google.com/maps?q=${q("Big Apple Restaurant, " + l.addr)}&z=16&output=embed`;
+const fill = () => {
+  const l = LOC[loc];
+  document.querySelectorAll(".locs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.loc === loc));
+  $("#slipName").textContent = "Big Apple " + l.name; $("#tag").textContent = l.name;
+  $("#addr").textContent = l.addr.replace(/, MA \d+$/, ", MA"); $("#note").textContent = l.note;
+  $("#tel").href = "tel:" + l.tel; $("#tel").textContent = l.phone;
+  $("#gGoogle").href = `https://www.google.com/maps/dir/?api=1&destination=${q("Big Apple Restaurant, " + l.addr)}&destination_place_id=${l.place}`;
+  $("#gApple").href = `https://maps.apple.com/?q=${q("Big Apple Restaurant")}&address=${q(l.addr)}&dirflg=d`;
+  $("#gWaze").href = `https://waze.com/ul?q=${q(l.addr)}&navigate=yes`;
+  $("#order").href = $("#topOrder").href = l.order; $("#order").textContent = "Order pickup from " + l.name;
+  $("#map").title = "Map: Big Apple " + l.name + ", " + l.addr;
+  document.querySelectorAll("#both button").forEach(b => b.setAttribute("aria-current", b.dataset.loc === loc));
+  try { localStorage.setItem("ba-loc", loc); } catch (e) {}
+  history.replaceState(null, "", "?loc=" + loc);
+};
+$("#both").innerHTML = Object.entries(LOC).map(([k, l]) => `<button type="button" data-loc="${k}"><b>${l.name}</b><span>${l.addr}</span><span>${l.note}</span></button>`).join("");
+
+/* switching kitchens: the plate spins round and the other map comes up */
+const plate = $("#plate"), map = $("#map");
+const go = k => {
+  if (k === loc) return; loc = k;
+  if (reduce) { fill(); map.src = embed(LOC[loc]); return; }
+  plate.classList.add("swap"); plate.classList.remove("spin"); void plate.offsetWidth; plate.classList.add("spin");
+  setTimeout(() => { fill(); map.src = embed(LOC[loc]); }, 380);
+  map.onload = () => plate.classList.remove("swap");
+  setTimeout(() => plate.classList.remove("swap"), 1600);
+};
+document.querySelectorAll("[data-loc]").forEach(b => b.addEventListener("click", () => { go(b.dataset.loc); if (b.closest("#both")) plate.scrollIntoView({behavior:reduce ? "auto" : "smooth", block:"center"}); }));
+fill(); map.src = embed(LOC[loc]);
+
+$("#copy").addEventListener("click", async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(LOC[loc].addr); b.textContent = "Copied"; } catch (err) { b.textContent = LOC[loc].addr; }
+  setTimeout(() => b.textContent = "Copy address", 1800);
+});
+
+/* open now? both kitchens keep the same hours */
+const now = () => { const f = new Intl.DateTimeFormat("en-US", {timeZone:TZ, hour:"numeric", minute:"2-digit", hourCycle:"h23"}).formatToParts(new Date()); const g = t => +f.find(p => p.type === t).value; return g("hour") + g("minute") / 60; };
+const tick = () => { const t = now(), open = t >= HOURS[0] && t < HOURS[1];
+  $("#dot").className = "dot" + (open ? " open" : "");
+  $("#stText").textContent = open ? "Open now, until 2 PM" : t < HOURS[0] ? "Opens at 6 AM" : "Closed now, back at 6 AM"; };
+tick(); setInterval(tick, 60000);
+}
+</script>
+</body>
+</html>
