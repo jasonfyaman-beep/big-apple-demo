@@ -68,9 +68,20 @@ button{font:inherit;color:inherit}
 .sun svg{width:100%;height:100%;overflow:visible}
 .sun .lbl{position:absolute;font-weight:800;font-size:13px;transform:translate(-50%,-100%);white-space:nowrap;padding:3px 8px;border-radius:4px;background:var(--ink);color:var(--yolk)}
 .sun .lbl.l{transform:translate(0,-100%)}.sun .lbl.r{transform:translate(-100%,-100%)}
+.sun .sdot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 0 0 6px rgba(255,255,255,.25)}
+.sun .sdot.dark{background:var(--ink);box-shadow:none}
 .sun .tick{position:absolute;bottom:-20px;font-size:12px;font-weight:700;color:var(--ink-2);transform:translateX(-50%)}
 .hero h1{font-size:clamp(74px,12.2vw,190px);line-height:.82;letter-spacing:-.02em}
-.hero h1 .w{display:block}
+.hero h1 .w{display:block;overflow:hidden;padding:.08em .04em .06em;margin:-.08em -.04em -.06em}
+/* sunrise: the hero opens on a dawn sky that warms to yolk as the sun climbs the arc */
+.dawn{position:absolute;inset:0;z-index:0;pointer-events:none;animation:dawnOut .9s .32s cubic-bezier(.4,0,1,1) both;
+  background:linear-gradient(180deg,#2a2d55 0%,#7b4a6e 38%,#e0745a 70%,#ffb84a 100%)}
+.hero>*:not(.dawn){position:relative;z-index:1}
+.hero .sun{position:absolute}
+@keyframes dawnOut{to{opacity:0;visibility:hidden}}
+/* hidden until the sunrise brings them in (html.rise is set in the head, removed by a safety timer) */
+html.rise .hero h1 .w span{transform:translateY(140%)}
+html.rise .hero .copy>p,html.rise .hero .row,html.rise .hero .status,html.rise .deck-ui,html.rise .sun .lbl{opacity:0}
 .hero h1 .w span{display:inline-block;transform-origin:50% 100%}
 .hero p{margin-top:26px;font-size:clamp(17px,1.45vw,21px);font-weight:500;max-width:28em;line-height:1.45}
 .hero .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
@@ -95,14 +106,6 @@ button{font:inherit;color:inherit}
 .usual b{font-weight:900}
 .usual button{background:none;border:0;padding:0;font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* opening: an egg cracks and the yolk becomes the page */
-.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#fffaf0;cursor:pointer}
-.intro.gone{display:none}
-.intro .egg-in{position:relative;width:clamp(120px,16vw,170px);aspect-ratio:3/4}
-.intro svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.intro .white{position:absolute;left:50%;top:60%;width:clamp(190px,24vw,260px);aspect-ratio:1.15;transform:translate(-50%,-50%);border-radius:47% 53% 44% 56% / 55% 42% 58% 45%;background:radial-gradient(closest-side,#fff 80%,#fbf6ea);box-shadow:0 6px 18px rgba(110,60,0,.12);opacity:0}
-.intro .yolk{position:absolute;left:50%;top:58%;width:clamp(84px,11vw,120px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 36% 32%,#ffe38a 0 14%,var(--yolk) 38%,#f5b400 100%);opacity:0;will-change:transform}
-.intro .hello{position:absolute;left:0;right:0;top:calc(50% + clamp(100px,13vw,140px));text-align:center;font-family:var(--big);font-size:clamp(22px,2.4vw,30px);color:var(--ink)}
-.intro .skip-i{position:absolute;right:20px;bottom:calc(18px + env(safe-area-inset-bottom));font-size:13px;font-weight:700;color:var(--ink-2)}
 /* ---------- menu ---------- */
 .menu{padding:clamp(80px,10vw,130px) 0 clamp(60px,8vw,100px);background:#fff}
 .sec-title{font-size:clamp(52px,7.4vw,112px)}
@@ -114,6 +117,7 @@ button{font:inherit;color:inherit}
 .meal .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:6px;background:var(--yolk);transition:transform .45s var(--ease),width .45s var(--ease)}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
 .chips::-webkit-scrollbar{display:none}
+.cat{scroll-margin-top:150px}
 .chip{flex:none;min-height:42px;padding:0 14px;border:2px solid var(--line);border-radius:8px;background:#fff;font-weight:700;font-size:15px;cursor:pointer}
 .chip[aria-current=true]{border-color:var(--ink);background:var(--ink);color:#fff}
 .cat{padding-top:34px;content-visibility:auto;contain-intrinsic-size:auto 900px}
@@ -229,6 +233,11 @@ body.locked{overflow:hidden}
 }
 @media (max-width:640px){
   .top{height:60px;gap:10px}.bar-wrap{top:60px}
+  /* phones: switch on its own row, categories get the full width below it */
+  .bar-wrap{gap:10px;padding:10px var(--gut) 12px;margin-inline:calc(-1 * var(--gut));background:#fff;box-shadow:0 1px 0 var(--line)}
+  .meal{width:100%}.meal button{flex:1}
+  .chips{flex:0 0 100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 85%,transparent);padding-inline:8px 40px;margin-inline:-8px}
+  .cat{scroll-margin-top:190px}
   .top .order{display:none}
   .logo{font-size:19px}
   .hero{padding-top:156px;gap:6px}
@@ -267,33 +276,11 @@ body.locked{overflow:hidden}
   .lid,.dish img,.btn,.meal .pill{transition:none}
 }
 </style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&]from=table/.test(location.search)) { document.documentElement.classList.add("rise"); setTimeout(() => document.documentElement.classList.remove("rise"), 4000); }</script>
 </head>
 <body>
 <a class="skip" href="#menu">Skip to the menu</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="eTop" cx="44%" cy="40%" r="62%"><stop offset="0" stop-color="#FFEB92"/><stop offset=".55" stop-color="#FAD24C"/><stop offset=".88" stop-color="#EDB12E"/><stop offset="1" stop-color="#D3921F"/></radialGradient><radialGradient id="eUnder" cx="46%" cy="58%" r="62%"><stop offset="0" stop-color="#F3C04A"/><stop offset=".6" stop-color="#E2A22B"/><stop offset=".9" stop-color="#C98419"/><stop offset="1" stop-color="#A9690F"/></radialGradient><radialGradient id="pRim" cx="50%" cy="50%" r="50%"><stop offset=".74" stop-color="#FFFFFF"/><stop offset=".9" stop-color="#F4EFE6"/><stop offset="1" stop-color="#E3DACB"/></radialGradient><radialGradient id="pWell" cx="50%" cy="46%" r="52%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".86" stop-color="#FAF7F1"/><stop offset="1" stop-color="#ECE5D8"/></radialGradient><radialGradient id="pShadow" cx="50%" cy="50%" r="50%"><stop offset=".86" stop-color="#6E3C00" stop-opacity=".28"/><stop offset="1" stop-color="#6E3C00" stop-opacity="0"/></radialGradient><linearGradient id="toast" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1CE86"/><stop offset=".6" stop-color="#E6B866"/><stop offset="1" stop-color="#D7A24F"/></linearGradient><radialGradient id="beanSauce" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#B3532C"/><stop offset="1" stop-color="#7E2F15"/></radialGradient><symbol id="o-cheese" viewBox="-12 -12 24 24" overflow="visible"><path d="M-10 1c3-6 7-6 10-1s6 4 9-2" fill="none" stroke="#F0A22A" stroke-width="3.2" stroke-linecap="round"/><path d="M-8-4c3-3 6-3 8 0" fill="none" stroke="#FFC94A" stroke-width="2.6" stroke-linecap="round"/><path d="M-3 7c3-2 6-2 9 1" fill="none" stroke="#FFD86A" stroke-width="2.4" stroke-linecap="round"/></symbol><symbol id="o-ham" viewBox="-9 -9 18 18" overflow="visible"><path d="M-6-3l6-3 6 3v6l-6 3-6-3z" fill="#E98E80"/><path d="M-6-3l6-3 6 3-6 3z" fill="#F5BDB1"/><path d="M0 0v6" stroke="#D2786B" stroke-width="1"/></symbol><symbol id="o-bacon" viewBox="-12 -7 24 14" overflow="visible"><path d="M-10 0c2.5-3.5 4.5 3.5 7 0s4.5 3.5 7 0 4.5 3.5 6 0" fill="none" stroke="#A03E2A" stroke-width="5.2" stroke-linecap="round"/><path d="M-10 0c2.5-3.5 4.5 3.5 7 0s4.5 3.5 7 0 4.5 3.5 6 0" fill="none" stroke="#F0BFA9" stroke-width="1.4" stroke-linecap="round"/></symbol><symbol id="o-sausage" viewBox="-9 -9 18 18" overflow="visible"><path d="M-6-2c1-5 7-6 9-3 3 1 4 6 1 8-2 3-8 3-10 0-2-1-1-3 0-5z" fill="#7C4A2C"/><circle cx="-1" cy="-1" r="1.2" fill="#B07E5A"/><circle cx="3" cy="2" r="1" fill="#B07E5A"/><circle cx="-3" cy="3" r=".9" fill="#5E331C"/></symbol><symbol id="o-hash" viewBox="-9 -9 18 18" overflow="visible"><path d="M-6-3l6-3 6 3v6l-6 3-6-3z" fill="#D9A04A"/><path d="M-6-3l6-3 6 3-6 3z" fill="#F2CF86"/><path d="M0 0l6-3v6l-6 3z" fill="#B97A2E"/></symbol><symbol id="o-tomato" viewBox="-8 -8 16 16" overflow="visible"><rect x="-6" y="-5.5" width="12" height="11" rx="3" fill="#D63A28"/><path d="M-3.5-2.5h7v5h-7z" fill="#F06B4F" rx="2"/><ellipse cx="-1" cy="0" rx="1.3" ry=".8" fill="#F7D58B"/><ellipse cx="2" cy="1" rx="1.3" ry=".8" fill="#F7D58B"/></symbol><symbol id="o-peppers" viewBox="-12 -8 24 16" overflow="visible"><path d="M-10 4c4-7 14-8 20-3" fill="none" stroke="#3B8A35" stroke-width="4.6" stroke-linecap="round"/><path d="M-7 2c4-5 10-5 14-2" fill="none" stroke="#79BF5E" stroke-width="1.2" stroke-linecap="round"/></symbol><symbol id="o-onions" viewBox="-8 -8 16 16" overflow="visible"><path d="M-5-4l7-2 4 5-2 6-7 1-3-5z" fill="#F6F1DE" fill-opacity=".92" stroke="#D9CBA4" stroke-width="1"/><path d="M-2-2l4 1" stroke="#E6DABA" stroke-width="1"/></symbol><symbol id="o-mushrooms" viewBox="-12 -12 24 24" overflow="visible"><path d="M-10 1c0-7 5-10 10-10s10 3 10 10c0 2-1 2-3 2h-4v5c0 2-1 3-3 3s-3-1-3-3v-5h-4c-2 0-3 0-3-2z" fill="#D9C39F" stroke="#9C8360" stroke-width="1.4"/><path d="M-6 1c2-4 4-5 6-5s4 1 6 5" fill="none" stroke="#B9A07B" stroke-width="1.1"/></symbol><symbol id="o-spinach" viewBox="-11 -11 22 22" overflow="visible"><path d="M-9 5C-7-4 1-9 9-8 8 0 2 7-9 5z" fill="#2C652D"/><path d="M-6 3c2-3 6-6 12-9" fill="none" stroke="#4B8A45" stroke-width="1.2"/><path d="M-9 5l-2 2" stroke="#2C652D" stroke-width="1.6" stroke-linecap="round"/></symbol><symbol id="o-broccoli" viewBox="-9 -9 18 18" overflow="visible"><path d="M0 1v7" stroke="#9BC07A" stroke-width="3" stroke-linecap="round"/><circle cx="-3.5" cy="-1" r="3.8" fill="#4C8C36"/><circle cx="3.5" cy="-1" r="3.8" fill="#447F30"/><circle cx="0" cy="-4.5" r="3.8" fill="#58993F"/><circle cx="-1" cy="-5.5" r="1" fill="#7DB862"/></symbol><symbol id="o-chive" viewBox="-5 -2 10 4" overflow="visible"><path d="M-4 0h8" stroke="#4E9A3A" stroke-width="1.8" stroke-linecap="round"/></symbol></defs></svg>
-<div class="intro gone" id="intro" aria-hidden="true">
-  <div class="egg-in">
-    <div class="white" id="white"></div>
-    <div class="yolk" id="yolk"></div>
-    <svg viewBox="0 0 120 160">
-      <defs>
-        <radialGradient id="shell" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fffdf8"/><stop offset=".55" stop-color="#f6ead6"/><stop offset="1" stop-color="#dcc6a2"/></radialGradient>
-        <clipPath id="cEgg"><path d="M60 4C30 4 8 52 8 94c0 34 23 58 52 58s52-24 52-58C112 52 90 4 60 4Z"/></clipPath>
-        <clipPath id="cTop"><path d="M0 0H120V80L108 86 96 76 84 88 72 77 60 90 48 78 36 89 24 77 12 87 0 79Z"/></clipPath>
-        <clipPath id="cBot"><path d="M0 79L12 87 24 77 36 89 48 78 60 90 72 77 84 88 96 76 108 86 120 80V160H0Z"/></clipPath>
-      </defs>
-      <ellipse cx="60" cy="154" rx="40" ry="5" fill="#1c1406" opacity=".12" id="eggShadow"/>
-      <g id="eggBody">
-        <g id="botShell" clip-path="url(#cBot)"><path d="M60 4C30 4 8 52 8 94c0 34 23 58 52 58s52-24 52-58C112 52 90 4 60 4Z" fill="url(#shell)"/><path d="M26 112c4 16 16 28 32 31" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/></g>
-        <g id="topShell" clip-path="url(#cTop)"><path d="M60 4C30 4 8 52 8 94c0 34 23 58 52 58s52-24 52-58C112 52 90 4 60 4Z" fill="url(#shell)"/><path d="M34 40c6-14 14-22 22-26" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
-        <g clip-path="url(#cEgg)"><path id="crack" d="M0 79L12 87 24 77 36 89 48 78 60 90 72 77 84 88 96 76 108 86 120 80" fill="none" stroke="#7a5a2a" stroke-width="2.2" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></g>
-      </g>
-    </svg>
-  </div>
-  <p class="hello" id="hello">Good morning.</p>
-  <span class="skip-i">Tap to skip</span>
-</div>
-
 <header class="top" id="top">
   <a class="logo" href="#" aria-label="Big Apple Restaurant, top of page"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="38" r="20" fill="#d62718"/><path d="M33 19c4-8 12-9 16-7-3 6-9 8-16 7z" fill="#2f8f3a"/><path d="M31 21c0-4-1-7-3-9" stroke="#1c1406" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span class="lw">Big Apple</span></a>
   <nav class="nav" aria-label="Sections"><a href="#menu">Menu</a><a href="#omelet">Build an omelet</a><a href="#office">Office breakfast</a><a href="#visit">Visit</a></nav>
@@ -302,6 +289,7 @@ body.locked{overflow:hidden}
 </header>
 
 <section class="hero" id="hero" aria-label="Big Apple Restaurant">
+  <div class="dawn" id="dawn" aria-hidden="true"></div>
   <div class="sun" aria-hidden="true">
     <svg viewBox="0 0 1000 64" preserveAspectRatio="none"><path d="M4 60 Q500 -30 996 60" fill="none" stroke="#1c1406" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
     <span class="lbl" id="sunLbl"></span>
@@ -422,20 +410,24 @@ applyLoc();
 const now = () => { const f = new Intl.DateTimeFormat("en-US", {timeZone:TZ, hour:"numeric", minute:"2-digit", hourCycle:"h23"}).formatToParts(new Date()); const g = t => +f.find(p => p.type === t).value; return g("hour") + g("minute") / 60; };
 const sunEl = document.querySelector(".sun"), lbl = document.getElementById("sunLbl"), dot = document.getElementById("dot"), st = document.getElementById("statusText");
 const sunSvg = sunEl.querySelector("svg");
-sunSvg.insertAdjacentHTML("beforeend", '<circle id="sunDot" r="14" fill="#fff" stroke="#1c1406" stroke-width="3" vector-effect="non-scaling-stroke"/>');
+sunEl.insertAdjacentHTML("beforeend", '<i class="sdot" id="sunDot"></i>');
 [6, 8, 10, 12, 14].forEach(h => sunEl.insertAdjacentHTML("beforeend", `<span class="tick" style="left:${(h - 6) / 8 * 100}%">${h > 12 ? h - 12 : h}${h < 12 ? " AM" : " PM"}</span>`));
-const tick = () => {
-  const t = now(), open = t >= HOURS[0] && t < HOURS[1], f = Math.min(1, Math.max(0, (t - HOURS[0]) / (HOURS[1] - HOURS[0])));
+let sunHold = false;
+const sunF = () => Math.min(1, Math.max(0, (now() - HOURS[0]) / (HOURS[1] - HOURS[0])));
+const placeSun = (f, dark) => {
   const x = 4 + f * 992, y = (1 - f) * (1 - f) * 60 + 2 * (1 - f) * f * -30 + f * f * 60;
-  const d = document.getElementById("sunDot"); d.setAttribute("cx", x); d.setAttribute("cy", y);
-  d.setAttribute("fill", open ? "#fff" : "#1c1406");
-  lbl.style.left = (f * 100) + "%";
+  const d = document.getElementById("sunDot"); d.style.left = (x / 10) + "%"; d.style.top = (y / 64 * 100) + "%";
+  if (dark !== undefined) d.classList.toggle("dark", dark);
+  lbl.style.left = (f * 100) + "%"; lbl.style.top = (y / 64 * 100 - 12) + "%";
+  lbl.className = "lbl" + (f < .12 ? " l" : f > .88 ? " r" : "");
+  const tk = sunEl.querySelectorAll(".tick"); tk.forEach((t, i) => t.style.visibility = (i === 0 && f < .04) || (i === tk.length - 1 && f > .96) ? "hidden" : "");
+};
+const tick = () => {
+  const t = now(), open = t >= HOURS[0] && t < HOURS[1];
+  if (!sunHold) placeSun(sunF(), !open);
   if (open) { const left = HOURS[1] - t, h = Math.floor(left), m = Math.round((left - h) * 60);
     lbl.textContent = left < 1 ? `Open, ${m} min of griddle left` : `Open now, until 2 PM`; dot.className = "dot open"; st.textContent = "Open now, until 2 PM"; }
   else { lbl.textContent = t < HOURS[0] ? "Griddle's on at 6 AM" : "Closed, back at 6 AM"; dot.className = "dot"; st.textContent = t < HOURS[0] ? "Opens at 6 AM" : "Closed now, opens 6 AM"; }
-  lbl.style.top = (y / 64 * 100 - 12) + "%";
-  lbl.className = "lbl" + (f < .12 ? " l" : f > .88 ? " r" : "");
-  const tk = sunEl.querySelectorAll(".tick"); tk.forEach((t, i) => t.style.visibility = (i === 0 && f < .04) || (i === tk.length - 1 && f > .96) ? "hidden" : "");
 };
 tick(); setInterval(tick, 60000);
 
@@ -666,52 +658,26 @@ addEventListener("resize", measure); addEventListener("load", measure); setInter
 const onScroll = () => { ticking = false; const y = scrollY, s = y > heroH - 80, b = y > heroH * .8 && y + vh < docH - 300; if (s !== wS) { top.classList.toggle("solid", s); wS = s; } if (b !== wB) { pbar.classList.toggle("show", b); wB = b; } };
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true}); onScroll();
 
-/* ---------- the opening: an egg cracks, the yolk becomes the page, then the words drop in ---------- */
+/* ---------- the opening: sunrise. Dawn sky, the arc draws, the sun climbs to right now, the sky warms to yolk, the words come up ---------- */
 const heroIn = () => {
-  if (reduce || !window.gsap) return;
+  const dawn = document.getElementById("dawn"), arc = sunEl.querySelector("svg path"), target = sunF(), open = now() >= HOURS[0] && now() < HOURS[1];
   const words = document.querySelectorAll(".hero h1 .w span"), rest = document.querySelectorAll(".hero .copy > p, .hero .row, .hero .status, .deck-ui");
-  const tl = gsap.timeline();
-  words.forEach((w, i) => tl.fromTo(w, {y:-220, opacity:0}, {keyframes:[{y:0, opacity:1, duration:.42, ease:"power2.in"}, {scaleY:.8, scaleX:1.1, duration:.07}, {scaleY:1, scaleX:1, duration:.45, ease:"back.out(3)"}]}, i * .14));
-  tl.fromTo(rest, {opacity:0, y:14}, {opacity:1, y:0, duration:.7, ease:"expo.out", stagger:.07}, .55);
-  order.forEach((ci, p) => { const t = slot(Math.min(p, 4)); tl.fromTo(cards[ci], {x: t.x + 60, y: t.y + 340, rotation: t.rotation + (p % 2 ? 14 : -14), opacity:0}, {...t, opacity:1, duration:.8, ease:"power3.out"}, .3 + (N - 1 - p) * .07); });
+  if (!window.gsap || document.hidden || params.get("from") === "table") { document.documentElement.classList.remove("rise"); return; }
+  if (reduce) return;   /* the dawn still fades out in CSS; nothing moves */
+  sunHold = true;
+  const sun = {f:0}, tl = gsap.timeline({onComplete: () => { sunHold = false; tick(); }});
+  document.documentElement.classList.remove("rise");
+  gsap.set(lbl, {opacity:0}); gsap.set(words, {y:0, yPercent:140}); gsap.set(rest, {opacity:0}); placeSun(0, false);
+  tl.fromTo(arc, {clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0 0% 0 0)", duration:.5, ease:"power2.out"}, 0)
+    .fromTo("#sunDot", {scale:0}, {scale:1, duration:.3, ease:"back.out(2.5)"}, .15)
+    .to(sun, {f:target, duration:.4 + target * .7, ease:"power2.inOut", onUpdate:() => placeSun(sun.f)}, .3)
+    .add(() => placeSun(target, !open))
+    .to(lbl, {opacity:1, duration:.25})
+    .fromTo(words, {yPercent:140}, {yPercent:0, duration:.55, ease:"back.out(1.5)", stagger:.09}, .55)
+    .fromTo(rest, {opacity:0, y:14}, {opacity:1, y:0, duration:.6, ease:"expo.out", stagger:.06}, .95);
+  order.forEach((ci, p) => { const t = slot(Math.min(p, 4)); tl.fromTo(cards[ci], {x: t.x + 60, y: t.y + 340, rotation: t.rotation + (p % 2 ? 14 : -14), opacity:0}, {...t, opacity:1, duration:.8, ease:"power3.out"}, .7 + (N - 1 - p) * .07); });
 };
-const intro = document.getElementById("intro");
-let seen = false; try { seen = sessionStorage.getItem("ba-intro") === "1"; } catch (e) {}
-{ const h = Math.floor(now()); document.getElementById("hello").textContent = h >= 5 && h < 11 ? "Good morning." : h >= 11 && h < 14 ? "Lunch is on." : "Griddle's on at 6 AM."; }
-if (!reduce && !document.hidden && window.gsap && !seen && params.get("from") !== "table") {
-  try { sessionStorage.setItem("ba-intro", "1"); } catch (e) {}
-  intro.classList.remove("gone"); document.body.classList.add("locked");
-  const yolk = document.getElementById("yolk");
-  const cover = () => Math.hypot(innerWidth, innerHeight) * 1.15 / yolk.offsetWidth;
-  const done = () => { intro.classList.add("gone"); document.body.classList.remove("locked"); heroIn(); };
-  const tl = gsap.timeline({onComplete: done});
-  tl.from("#eggBody", {y:-60, opacity:0, duration:.4, ease:"power2.out"})
-    .from("#hello", {opacity:0, y:10, duration:.4}, .1)
-    .to("#eggBody", {keyframes:[{rotation:-8, duration:.11}, {rotation:7, duration:.12}, {rotation:-4, duration:.1}, {rotation:0, duration:.1}], svgOrigin:"60 152"}, .45)
-    .to("#crack", {attr:{"stroke-dashoffset":0}, duration:.22, ease:"none"}, "-=.05")
-    .to("#topShell", {y:-70, x:-14, rotation:-28, opacity:0, duration:.55, ease:"power2.in", svgOrigin:"60 84"}, "+=.08")
-    .to("#botShell", {y:40, rotation:8, opacity:0, duration:.5, ease:"power2.in", svgOrigin:"60 84"}, "<")
-    .to(["#crack", "#eggShadow"], {opacity:0, duration:.2}, "<")
-    .fromTo("#white", {opacity:0, scale:.3, xPercent:-50, yPercent:-50}, {opacity:1, scale:1, xPercent:-50, yPercent:-50, duration:.45, ease:"power3.out"}, "<+.1")
-    .fromTo(yolk, {opacity:0, scale:.5, yPercent:-80, xPercent:-50}, {opacity:1, scale:1, yPercent:-50, xPercent:-50, duration:.38, ease:"back.out(2.2)"}, "<")
-    .to("#hello", {opacity:0, duration:.25}, "<")
-    .to(yolk, {scale: cover, duration:.7, ease:"power3.in"}, "+=.25")
-    .to("#white", {opacity:0, duration:.3}, "<+.3")
-    .to(intro, {backgroundColor:"rgba(255,250,240,0)", duration:.25}, "-=.3");
-  const skip = () => tl.progress(1);
-  intro.addEventListener("click", skip); addEventListener("keydown", skip, {once:true});
-} else if (reduce && !document.hidden && window.gsap && !seen && params.get("from") !== "table") {
-  /* reduced motion: the same egg, told with fades only. No shaking, no zoom. */
-  try { sessionStorage.setItem("ba-intro", "1"); } catch (e) {}
-  intro.classList.remove("gone");
-  gsap.set(["#white", "#yolk"], {xPercent:-50, yPercent:-50});
-  const tl = gsap.timeline({onComplete: () => intro.classList.add("gone")});
-  tl.from("#eggBody, #hello", {opacity:0, duration:.35})
-    .to("#eggBody, #eggShadow", {opacity:0, duration:.4}, "+=.45")
-    .to(["#white", "#yolk"], {opacity:1, duration:.4}, "<")
-    .to(intro, {opacity:0, duration:.5}, "+=.55");
-  intro.addEventListener("click", () => tl.progress(1));
-} else heroIn();
+heroIn();
 }
 </script>
 </body>
