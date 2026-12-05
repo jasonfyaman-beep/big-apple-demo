@@ -1,43 +1,45 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Big Apple printable cards</title><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Big Apple printable cards</title>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@1&display=swap"><meta name="robots" content="noindex">
 <style>
-@font-face{font-family:"Bowlby";src:url(fonts/bowlby.woff2) format("woff2")}
-@font-face{font-family:"FigtreeB";src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900}
-:root{--yolk:#ffc72c;--ink:#1c1406;--ink2:#5a4a2e;--red:#d62718}
+:root{--yolk:#ffc72c;--ink:#1c1406;--line:rgba(28,20,6,.12);--ink2:#5a4a2e;--red:#d62718}
 *{box-sizing:border-box}
-body{margin:0;background:#f1ead8;color:var(--ink);font:400 16px/1.5 "FigtreeB",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#f1ead8;color:var(--ink);font:400 16px/1.5 "Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;max-width:920px;margin:0 auto;padding:28px 20px 8px}
-.bar h1{font:400 28px/1 "Bowlby",Impact,sans-serif;margin:0}.bar p{margin:6px 0 0;color:var(--ink2);font-size:15px}
+.bar h1{font:400 28px/1 "Tanker","Impact","Arial Narrow",sans-serif;margin:0}.bar p{margin:6px 0 0;color:var(--ink2);font-size:15px}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.locs{display:inline-flex;padding:3px;border:2px solid var(--ink);border-radius:10px;background:#fff}
-.locs button{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:none;font:800 14px/1 "FigtreeB",sans-serif;cursor:pointer}
+.locs{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.locs button{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:none;font:800 14px/1 "Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;cursor:pointer}
 .locs button[aria-pressed=true]{background:var(--ink);color:var(--yolk)}
-.print{min-height:46px;padding:0 22px;border:2px solid var(--ink);border-radius:10px;background:var(--red);color:#fff;font:800 16px/1 "FigtreeB",sans-serif;cursor:pointer}
+.print{min-height:46px;padding:0 22px;border:0;border-radius:10px;background:var(--red);color:#fff;font:800 16px/1 "Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;cursor:pointer}
 .sheet{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start;padding:24px 20px}
 .ap{width:.36in;height:.36in}
 .tent{position:relative;width:4in;height:6in;overflow:hidden;border-radius:.18in;background:var(--yolk);padding:.3in;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 20px 40px rgba(60,40,0,.2)}
-.tent .brand{display:flex;align-items:center;gap:.06in}.tent .brand b{font:400 .34in/1 "Bowlby",Impact,sans-serif}
+.tent .brand{display:flex;align-items:center;gap:.06in}.tent .brand b{font:400 .34in/1 "Tanker","Impact","Arial Narrow",sans-serif}
 .tent .p1,.tent .p2{position:absolute;border-radius:50%;object-fit:cover;border:.08in solid #fff;box-shadow:0 .08in .16in rgba(60,40,0,.3)}
 .tent .p1{width:1.5in;height:1.5in;left:-.5in;top:1.2in}.tent .p2{width:1.3in;height:1.3in;right:-.5in;top:3.95in}
 .qrbox{position:relative;z-index:1;margin-top:.26in;background:#fff;border:.03in solid var(--ink);border-radius:.16in;padding:.15in;width:2.1in}
 .qr{display:block;width:100%;height:auto}
-.tent h2{position:relative;z-index:1;font:400 .3in/1 "Bowlby",Impact,sans-serif;margin:.22in 0 0}
+.tent h2{position:relative;z-index:1;font:400 .3in/1 "Tanker","Impact","Arial Narrow",sans-serif;margin:.22in 0 0}
 .tent .what{position:relative;z-index:1;font-size:.135in;line-height:1.35;margin:.08in 0 0;max-width:3in}
 .tent .foot{margin-top:auto;font-size:.12in;font-weight:700}
 .card{width:3.5in;height:2in;border-radius:.14in;background:#fff;display:grid;grid-template-columns:1.4in 1fr;gap:.16in;align-items:center;padding:.2in;box-shadow:0 20px 40px rgba(60,40,0,.15)}
 .card .qrbox{margin:0;width:auto;padding:0;border:0}
-.card b{display:block;font:400 .2in/1 "Bowlby",Impact,sans-serif}.card p{margin:.06in 0 0;font-size:.11in;line-height:1.35;color:var(--ink2)}
+.card b{display:block;font:400 .2in/1 "Tanker","Impact","Arial Narrow",sans-serif}.card p{margin:.06in 0 0;font-size:.11in;line-height:1.35;color:var(--ink2)}
 .card .cta{display:inline-block;margin-top:.08in;padding:.04in .1in;border-radius:99px;background:var(--red);color:#fff;font-weight:800;font-size:.1in}
 .stand{position:relative;width:4in;height:6in;border-radius:.18in;background:#fff;padding:.34in .32in .28in;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 20px 40px rgba(60,40,0,.15);overflow:hidden;border-bottom:.5in solid var(--yolk)}
 .stand .stars{display:flex;gap:.06in;margin-bottom:.12in}.stand .stars svg{width:.3in;height:.3in}
-.stand h2{font:400 .4in/.95 "Bowlby",Impact,sans-serif;margin:0}
+.stand h2{font:400 .4in/.95 "Tanker","Impact","Arial Narrow",sans-serif;margin:0}
 .stand .sub{font-size:.14in;line-height:1.35;color:var(--ink2);margin:.1in 0 0;max-width:3in}
 .tap{position:relative;margin-top:.22in;width:2.1in;height:2.1in;border-radius:50%;background:var(--yolk);display:grid;place-items:center}
 .tap .qrw{width:1.28in;background:#fff;border-radius:.12in;padding:.1in}
 .stand .how{margin-top:.16in;font-size:.13in;font-weight:800}.stand .how small{display:block;font-weight:400;color:var(--ink2);font-size:.11in}
 .sticker{width:2.5in;height:2.5in;border-radius:50%;background:var(--yolk);display:grid;place-items:center;text-align:center;box-shadow:0 20px 40px rgba(60,40,0,.15)}
-.sticker .in{display:grid;justify-items:center;gap:.05in}.sticker b{font:400 .22in/1 "Bowlby",Impact,sans-serif}
+.sticker .in{display:grid;justify-items:center;gap:.05in}.sticker b{font:400 .22in/1 "Tanker","Impact","Arial Narrow",sans-serif}
 .sticker .qrw{width:1.05in;background:#fff;border-radius:.1in;padding:.07in}.sticker small{font-size:.1in;font-weight:700}
 .hint{max-width:920px;margin:0 auto;padding:0 20px 40px;color:var(--ink2);font-size:14px}
 @page{size:letter;margin:.4in}
