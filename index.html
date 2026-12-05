@@ -41,7 +41,7 @@ ul,ol{list-style:none}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:8px}
-.big{font-family:var(--big);font-weight:400;letter-spacing:-.01em;line-height:.9}
+.big{font-family:var(--big);font-weight:400;letter-spacing:0;line-height:.9}
 .wrap{width:min(1240px,100% - 2*var(--gut));margin-inline:auto}
 .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:10px 14px;border-radius:8px}
 .tnum{font-variant-numeric:tabular-nums}
@@ -71,7 +71,7 @@ button{font:inherit;color:inherit}
 .sun .sdot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 0 0 6px rgba(255,255,255,.25)}
 .sun .sdot.dark{background:var(--ink);box-shadow:none}
 .sun .tick{position:absolute;bottom:-20px;font-size:12px;font-weight:700;color:var(--ink-2);transform:translateX(-50%)}
-.hero h1{font-size:clamp(74px,12.2vw,190px);line-height:.82;letter-spacing:-.02em}
+.hero h1{font-size:clamp(112px,15vw,200px);line-height:.84;letter-spacing:0}
 .hero h1 .w{display:block;overflow:hidden;padding:.08em .04em .06em;margin:-.08em -.04em -.06em}
 /* sunrise: the hero opens on a dawn sky that warms to yolk as the sun climbs the arc */
 .dawn{position:absolute;inset:0;z-index:0;pointer-events:none;animation:dawnOut 2.1s .35s cubic-bezier(.45,0,.75,1) both;
@@ -108,7 +108,7 @@ html.rise .hero .copy>p,html.rise .hero .row,html.rise .hero .status,html.rise .
 /* opening: an egg cracks and the yolk becomes the page */
 /* ---------- menu ---------- */
 .menu{padding:clamp(80px,10vw,130px) 0 clamp(60px,8vw,100px);background:#fff}
-.sec-title{font-size:clamp(52px,7.4vw,112px)}
+.sec-title{font-size:clamp(64px,8vw,120px)}
 .sec-lede{color:var(--ink-2);font-size:clamp(17px,1.5vw,20px);max-width:32em;margin-top:18px}
 .bar-wrap{position:sticky;top:68px;z-index:20;margin-top:34px;padding:12px 0;background:linear-gradient(#fff 80%,rgba(255,255,255,0));display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .meal{position:relative;display:inline-flex;padding:4px;border-radius:10px;border:1px solid var(--line);background:#fff}
@@ -169,7 +169,7 @@ html.rise .hero .copy>p,html.rise .hero .row,html.rise .hero .status,html.rise .
 /* ---------- office breakfast ---------- */
 .office{background:var(--ink);color:#fff;padding:clamp(80px,10vw,130px) 0;content-visibility:auto;contain-intrinsic-size:auto 900px}
 .office .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:start}
-.office .sec-title{color:var(--yolk);font-size:clamp(46px,5.4vw,84px)}
+.office .sec-title{color:var(--yolk);font-size:clamp(54px,6vw,92px)}
 .office .sec-lede{color:rgba(255,255,255,.8)}
 .count{display:flex;align-items:center;gap:6px;margin-top:30px;background:#fff;color:var(--ink);border-radius:10px;padding:6px;width:max-content}
 .count button{width:52px;height:52px;border:0;border-radius:6px;background:var(--yolk);font-size:26px;font-weight:800;cursor:pointer}
@@ -264,8 +264,8 @@ body.locked{overflow:hidden}
   .omelet .pan{order:0;margin:28px auto 8px}
 }
 @media (max-width:380px){
-  .hero h1{font-size:min(74px,23vw)}
-  .sec-title,.office .sec-title{font-size:min(52px,15.5vw)}
+  .hero h1{font-size:min(112px,28vw)}
+  .sec-title,.office .sec-title{font-size:min(60px,18vw)}
 }
 @media (max-width:340px){
   .logo .lw{display:none}
