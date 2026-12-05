@@ -54,6 +54,7 @@ button{font:inherit;color:inherit}
 .link{font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 /* top bar */
 .top{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:18px;height:68px;padding:env(safe-area-inset-top) var(--gut) 0;transition:background-color .3s,box-shadow .3s}
+.top.tint{background:var(--yolk)}
 .top.solid{background:rgba(255,255,255,.97);box-shadow:0 1px 0 var(--line)}
 .logo{display:flex;align-items:center;gap:8px;font-family:var(--big);font-size:22px;white-space:nowrap;flex:none}
 .logo svg{width:28px;height:28px}
@@ -275,6 +276,13 @@ body.locked{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .lid,.dish img,.btn,.meal .pill{transition:none}
 }
+
+/* the hand-off: a plate flying from the stack to its spot on the menu */
+.flyer{position:absolute;left:0;top:0;z-index:25;display:none;pointer-events:none;overflow:hidden;border-radius:8px;background:var(--yolk-soft);transform-origin:50% 50%;will-change:transform,width,height}
+.flyer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.flyer .b{opacity:0}
+.dish .ph.plating{clip-path:circle(34% at 50% 50%)}
+.dish .ph.plating img{transform:scale(1.18)}
 </style>
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&]from=table/.test(location.search)) { document.documentElement.classList.add("rise"); setTimeout(() => document.documentElement.classList.remove("rise"), 5000); }</script>
 </head>
@@ -485,6 +493,16 @@ if (matchMedia("(hover: none)").matches) document.getElementById("deckHint").tex
   });
 }
 
+/* ---------- menu photos: each one opens from a round plate into its tile, once ---------- */
+const plateIO = !reduce && window.gsap && "IntersectionObserver" in window ? new IntersectionObserver(es => {
+  es.filter(e => e.isIntersecting).forEach((e, i) => {
+    const ph = e.target, img = ph.querySelector("img"); plateIO.unobserve(ph);
+    gsap.fromTo(ph, {clipPath:"circle(34% at 50% 50%)"}, {clipPath:"circle(72% at 50% 50%)", duration:.85, delay:i * .07, ease:"expo.out", onComplete:() => { ph.classList.remove("plating"); ph.style.clipPath = ""; }});
+    if (img) gsap.fromTo(img, {scale:1.18}, {scale:1, duration:1.1, delay:i * .07, ease:"expo.out", clearProps:"transform"});
+  });
+}, {rootMargin:"0px 0px -12% 0px"}) : null;
+const revealTiles = () => { if (!plateIO) return; cats.querySelectorAll(".dish .ph").forEach(ph => { ph.classList.add("plating"); plateIO.observe(ph); }); };
+
 /* ---------- menu ---------- */
 const flat = []; let meal = "Breakfast";
 const cats = document.getElementById("cats"), chips = document.getElementById("chips"), mealPill = document.getElementById("mealPill");
@@ -497,6 +515,7 @@ const drawMenu = () => {
   cats.querySelectorAll("img[data-c]").forEach(img => setImg(img, flat[+img.dataset.c][3], 520, true));
   chips.innerHTML = MENU[meal].map(([cat], i) => `<button class="chip" type="button" data-t="${slug(cat)}" aria-current="${i === 0}">${esc(cat)}</button>`).join("");
   cats.querySelectorAll(".cat").forEach(c => catIO.observe(c));
+  revealTiles();
 };
 let jumping = false;
 const markChip = id => chips.querySelectorAll(".chip").forEach(c => { const on = c.dataset.t === id; c.setAttribute("aria-current", on); if (on) chips.scrollTo({left:c.offsetLeft - chips.clientWidth / 2 + c.offsetWidth / 2, behavior:reduce ? "auto" : "smooth"}); });
@@ -655,17 +674,64 @@ const top = document.getElementById("top"), pbar = document.getElementById("pbar
 let heroH = hero.offsetHeight, docH = document.documentElement.scrollHeight, vh = innerHeight, ticking = false, wS = null, wB = null;
 const measure = () => { heroH = hero.offsetHeight; docH = document.documentElement.scrollHeight; vh = innerHeight; };
 addEventListener("resize", measure); addEventListener("load", measure); setInterval(measure, 2000);
-const onScroll = () => { ticking = false; const y = scrollY, s = y > heroH - 80, b = y > heroH * .8 && y + vh < docH - 300; if (s !== wS) { top.classList.toggle("solid", s); wS = s; } if (b !== wB) { pbar.classList.toggle("show", b); wB = b; } };
+const onScroll = () => { ticking = false; const y = scrollY, s = y > heroH - 80, b = y > heroH * .8 && y + vh < docH - 300; if (s !== wS) { top.classList.toggle("solid", s); wS = s; } top.classList.toggle("tint", y > 8 && !s); if (b !== wB) { pbar.classList.toggle("show", b); wB = b; } };
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true}); onScroll();
+
+/* ---------- the hand-off: scroll down and the top plate leaves the stack, rides down with you and lands on its spot in the menu ---------- */
+const flight = (() => {
+  if (reduce || !window.gsap) return {start(){}};
+  const fly = document.createElement("div"); fly.className = "flyer"; fly.setAttribute("aria-hidden", "true");
+  fly.innerHTML = '<img alt="" class="a" decoding="async"><img alt="" class="b" decoding="async">';
+  document.body.append(fly);
+  const [ia, ib] = fly.querySelectorAll("img"), ease = gsap.parseEase("power2.inOut");
+  let live = false, card = null, tile = null, tImg = null, sm = 0, raf = 0, shown = false;
+  const lerp = (a, b, t) => a + (b - a) * t, clamp = v => Math.min(1, Math.max(0, v));
+  const doc = el => { const r = el.getBoundingClientRect(); return {x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height}; };
+  const pick = () => {
+    card = cards[order[0]];
+    const b = [...cats.querySelectorAll(".dish")].find(x => flat[+x.dataset.i][0] === card.dataset.n);
+    tile = b ? b.querySelector(".ph") : null; tImg = tile && tile.querySelector("img");
+    if (!tile) return false;
+    const ci = card.querySelector("img"); ia.src = ci.currentSrc || ci.src; ib.src = tImg.currentSrc || tImg.src;
+    return true;
+  };
+  const park = () => {
+    if (shown) { fly.style.display = "none"; shown = false; }
+    if (card) card.style.visibility = ""; if (tImg) tImg.style.opacity = "";
+    card = tile = tImg = null;
+  };
+  const frame = () => {
+    raf = 0;
+    if (!tile || !tile.isConnected) { if (tile) park(); if (scrollY < 2 || !pick()) { sm = 0; return; } }
+    const d = doc(deck), ph = card.querySelector(".ph"), t = doc(tile);
+    const from = {x: d.x + ph.offsetLeft, y: d.y + ph.offsetTop, w: ph.offsetWidth, h: ph.offsetHeight};
+    const a = Math.max(30, d.y - innerHeight * .3), b = t.y - innerHeight * .4;
+    const goal = b - a < 160 ? 0 : clamp((scrollY - a) / (b - a));
+    sm += (goal - sm) * .22; if (Math.abs(goal - sm) < .002) sm = goal; else raf = requestAnimationFrame(frame);
+    if (sm <= 0) { park(); return; }
+    card.style.visibility = "hidden"; tImg.style.opacity = "0";
+    if (sm >= 1) { if (shown) { fly.style.display = "none"; shown = false; } tImg.style.opacity = ""; return; }
+    if (!shown) { fly.style.display = "block"; shown = true; }
+    const e = ease(sm), lift = Math.sin(Math.PI * e);
+    fly.style.width = lerp(from.w, t.w, e) + "px"; fly.style.height = lerp(from.h, t.h, e) + "px";
+    fly.style.borderRadius = lerp(6, 10, e) + "px";
+    fly.style.transform = `translate(${lerp(from.x, t.x, e)}px,${lerp(from.y, t.y, sm)}px) rotate(${lerp(TILT[0], 0, e) + lift * 4}deg) scale(${1 + lift * .06})`;
+    fly.style.boxShadow = `0 ${10 + lift * 30}px ${24 + lift * 40}px -18px rgba(60,40,0,${.25 + lift * .25})`;
+    ib.style.opacity = clamp((e - .35) / .3);
+  };
+  const go = () => { if (live && !raf) raf = requestAnimationFrame(frame); };
+  addEventListener("scroll", go, {passive:true}); addEventListener("resize", go);
+  return {start(){ live = true; go(); }};
+})();
 
 /* ---------- the opening: sunrise. Dawn sky, the arc draws, the sun climbs to right now, the sky warms to yolk, the words come up ---------- */
 const heroIn = () => {
   const dawn = document.getElementById("dawn"), arc = sunEl.querySelector("svg path"), target = sunF(), open = now() >= HOURS[0] && now() < HOURS[1];
   const words = document.querySelectorAll(".hero h1 .w span"), rest = document.querySelectorAll(".hero .copy > p, .hero .row, .hero .status, .deck-ui");
-  if (!window.gsap || document.hidden || params.get("from") === "table") { document.documentElement.classList.remove("rise"); return; }
+  if (!window.gsap || document.hidden || params.get("from") === "table") { document.documentElement.classList.remove("rise"); flight.start(); return; }
   if (reduce) return;   /* the dawn still fades out in CSS; nothing moves */
   sunHold = true;
-  const sun = {f:0}, tl = gsap.timeline({onComplete: () => { sunHold = false; tick(); }});
+  const sun = {f:0}, tl = gsap.timeline({onComplete: () => { sunHold = false; tick(); flight.start(); }});
   document.documentElement.classList.remove("rise");
   gsap.set(lbl, {opacity:0}); gsap.set(words, {y:0, yPercent:140}); gsap.set(rest, {opacity:0}); placeSun(0, false);
   tl.fromTo(arc, {clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0 0% 0 0)", duration:.8, ease:"power2.out"}, 0)
