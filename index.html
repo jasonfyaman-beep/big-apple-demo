@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@1&display=swap">
 <meta name="description" content="Homemade pancakes, waffles, omelets and lunch, 6 AM to 2 PM every day. Big Apple Restaurant in Shrewsbury and Marlborough, MA. Order pickup online.">
-<meta name="theme-color" content="#17100a">
+<meta name="theme-color" content="#ffc72c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffc72c'/%3E%3Ccircle cx='32' cy='36' r='17' fill='%23d62718'/%3E%3Cpath d='M33 19c4-7 11-8 14-6-3 5-8 7-14 6z' fill='%232f8f3a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://wsrv.nl">
 <style>
@@ -54,10 +54,6 @@ button{font:inherit;color:inherit}
 .link{font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 /* top bar */
 .top{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:18px;height:68px;padding:env(safe-area-inset-top) var(--gut) 0;transition:background-color .3s,box-shadow .3s}
-.top.tint{background:var(--hero-bg)}
-.top:not(.solid){color:var(--hero-ink);transition:color .4s}
-.top .locs{color:#1c1406}
-.top:not(.solid) .btn.order{background:var(--hero-btn)}
 .top.solid{background:rgba(255,255,255,.97);box-shadow:0 1px 0 var(--line)}
 .logo{display:flex;align-items:center;gap:8px;font-family:var(--big);font-size:22px;white-space:nowrap;flex:none}
 .logo svg{width:28px;height:28px}
@@ -67,96 +63,44 @@ button{font:inherit;color:inherit}
 .locs button{min-height:34px;padding:0 12px;border:0;border-radius:6px;background:none;font-weight:800;font-size:14px;cursor:pointer}
 .locs button[aria-pressed=true]{background:var(--ink);color:var(--yolk)}
 /* ---------- hero ---------- */
-/* ---------- hero: night diner. Their plates turn on a chrome turntable under a warm light in each plate's colour ---------- */
-:root{--night:#17100a;--cream:#f6ead8;--hero-bg:#17100a;--hero-ink:#f6ead8;--hero-btn:var(--red)}
-.hero{position:relative;min-height:100vh;min-height:100svh;background:var(--night);color:var(--cream);overflow:hidden;padding:0 var(--gut);isolation:isolate}
-.hero .glow{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;will-change:opacity;
-  background:radial-gradient(circle at var(--gx,60%) var(--gy,55%),var(--gc) 0,color-mix(in srgb,var(--gc) 45%,transparent) calc(var(--gr) * .32),color-mix(in srgb,var(--gc) 12%,transparent) calc(var(--gr) * .7),transparent var(--gr))}
-.hero .vig{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(130% 95% at 55% 50%,transparent 50%,rgba(0,0,0,.6))}
-.sun{position:absolute;left:var(--gut);right:var(--gut);top:78px;height:64px;pointer-events:none;color:var(--cream)}
-.sun svg{width:100%;height:100%;overflow:visible;opacity:.55}
-.sun .lbl{position:absolute;font-weight:700;font-size:13px;transform:translate(-50%,-100%);white-space:nowrap;padding:3px 8px;border-radius:4px;background:var(--cream);color:var(--night)}
+.hero{position:relative;min-height:100vh;min-height:100svh;background:var(--yolk);overflow:hidden;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:clamp(20px,4vw,60px);padding:184px var(--gut) 60px}
+.sun{position:absolute;left:var(--gut);right:var(--gut);top:78px;height:64px;pointer-events:none}
+.sun svg{width:100%;height:100%;overflow:visible}
+.sun .lbl{position:absolute;font-weight:800;font-size:13px;transform:translate(-50%,-100%);white-space:nowrap;padding:3px 8px;border-radius:4px;background:var(--ink);color:var(--yolk)}
 .sun .lbl.l{transform:translate(0,-100%)}.sun .lbl.r{transform:translate(-100%,-100%)}
-.sun .sdot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#ffd36b;box-shadow:0 0 0 5px rgba(255,211,107,.18),0 0 26px 6px rgba(255,190,60,.45)}
-.sun .sdot.dark{background:var(--night);box-shadow:inset 0 0 0 2px var(--cream)}
-.sun .tick{position:absolute;bottom:-20px;font-size:12px;font-weight:600;color:var(--cream);opacity:.55;transform:translateX(-50%)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.stage{position:absolute;left:0;right:0;top:150px;bottom:0;z-index:1;touch-action:pan-y;user-select:none;-webkit-user-select:none;--pw:clamp(280px,min(34vw,54vh),580px)}
-.word{position:absolute;left:0;right:0;top:0;text-align:center;font-family:var(--big);line-height:.8;white-space:nowrap;pointer-events:none;color:var(--wc,#ffc72c);opacity:.92}
-.word span{display:inline-block;overflow:hidden;padding:.06em 0 .02em}
-.word i{display:inline-block;font-style:normal;will-change:transform}
-/* the turntable: chrome rim, dark top, a dashed groove */
-.turn{position:absolute;left:var(--cx);top:var(--cy);width:calc(var(--pw) * 1.3);aspect-ratio:3.6;transform:translate(-50%,-14%);border-radius:50%;pointer-events:none;
-  background:linear-gradient(180deg,#f1efea 0,#8d8a86 30%,#e6e4df 52%,#5a5753 78%,#c9c6c0 100%);box-shadow:0 36px 60px -20px rgba(0,0,0,.9)}
-.turn::before{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#3b2d21 0,#1f160e 55%,#100a06 100%)}
-.turn::after{content:"";position:absolute;inset:16%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(246,234,216,.1)}
-.rings{position:absolute;left:var(--cx);top:var(--cy);width:0;height:0;pointer-events:none}
-.rings i{position:absolute;left:50%;top:50%;border-radius:50%;border:1px dashed rgba(246,234,216,.13);transform:translate(-50%,-50%);animation:orbit 90s linear infinite}
-.rings i:nth-child(1){width:calc(var(--pw) * 1.12);height:calc(var(--pw) * 1.12)}
-.rings i:nth-child(2){width:calc(var(--pw) * 1.5);height:calc(var(--pw) * 1.5);border-style:solid;border-color:rgba(246,234,216,.06);animation-duration:140s;animation-direction:reverse}
-@keyframes orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.plates{position:absolute;inset:0;will-change:transform}
-.plates .plate{position:absolute;left:var(--cx);top:var(--cy);width:var(--pw);aspect-ratio:1;margin:calc(var(--pw) / -2) 0 0 calc(var(--pw) / -2);padding:0;border:0;background:none;cursor:pointer;will-change:transform,opacity}
-.plates .plate img{width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
-.plates .plate:focus-visible{outline:2px solid var(--cream);outline-offset:-12px;border-radius:50%}
-/* steam over the hot plates */
-.steam{position:absolute;left:var(--cx);top:var(--cy);width:calc(var(--pw) * .5);height:calc(var(--pw) * .42);transform:translate(-50%,-112%);pointer-events:none;opacity:0;transition:opacity .6s}
-.steam.on{opacity:1}
-.steam svg{position:absolute;bottom:0;width:22%;height:100%;overflow:visible}
-.steam path{fill:none;stroke:rgba(246,234,216,.22);stroke-width:7;stroke-linecap:round;filter:blur(2px)}
-.steam svg{animation:steam 3.6s ease-out infinite;opacity:0}
-.steam svg:nth-child(1){left:18%}.steam svg:nth-child(2){left:42%;animation-delay:1.2s}.steam svg:nth-child(3){left:64%;animation-delay:2.3s}
-@keyframes steam{0%{transform:translateY(20%) scaleY(.6);opacity:0}25%{opacity:1}100%{transform:translateY(-28%) scaleY(1.1);opacity:0}}
-.bits{position:absolute;inset:0;pointer-events:none;will-change:transform}
-.bit{position:absolute;left:0;top:0;will-change:transform,opacity}
-.bit span{display:block;will-change:transform}
-.bit img{display:block;width:100%;height:auto}
-.info{position:absolute;left:var(--gut);bottom:clamp(28px,5vh,56px);width:min(340px,26vw);z-index:3}
-.lede{display:none;font-weight:600;font-size:15px;opacity:.8;max-width:24em}
-.dnum{font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;opacity:.6}
-.dname{margin-top:6px;font-family:var(--big);font-weight:400;font-size:clamp(40px,3.6vw,56px);line-height:.92;color:var(--cream)}
-.ddesc{margin-top:10px;font-size:16px;line-height:1.45;max-width:26em;opacity:.78}
-.dprice{margin-top:8px;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
-.onplate ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px}
-.onplate li{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;opacity:.85}
-.onplate li img{width:26px;height:26px;object-fit:contain}
-.info .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.info .btn.light{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px rgba(246,234,216,.35)}
-.info .btn.light:hover{background:rgba(246,234,216,.08)}
-.info .status{background:rgba(246,234,216,.08);color:var(--cream)}
-.info .usual{background:rgba(246,234,216,.08);color:var(--cream)}
-.ctrl{position:absolute;left:50%;width:max-content;bottom:clamp(24px,4vh,48px);display:flex;align-items:center;gap:12px;z-index:3}
-.ctrl>button{width:44px;height:44px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px rgba(246,234,216,.25);background:none;color:var(--cream);display:grid;place-items:center;cursor:pointer;transition:background-color .2s}
-.ctrl>button:hover{background:rgba(246,234,216,.08)}
-.ctrl svg{width:18px;height:18px}
-.thumbs{display:flex;gap:8px}
-.thumbs button{width:58px;height:58px;padding:5px;border:0;border-radius:50%;background:rgba(246,234,216,.05);box-shadow:inset 0 0 0 1px rgba(246,234,216,.1);cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background-color .3s}
-.thumbs button img{width:100%;height:100%;object-fit:contain;pointer-events:none}
-.thumbs button[aria-current=true]{transform:scale(1.1);background:rgba(246,234,216,.1);box-shadow:inset 0 0 0 2px var(--cream)}
-.ctrl .hint{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;font-size:12px;font-weight:600;opacity:.45;white-space:nowrap}
-@media (max-width:1100px){.info{width:min(320px,30vw)}.thumbs button{width:48px;height:48px}}
-@media (max-width:900px){
-  .hero{min-height:0;padding:0 var(--gut) 40px;display:flex;flex-direction:column}
-  .stage{position:relative;top:auto;left:auto;right:auto;margin:140px calc(-1 * var(--gut)) 0;height:min(112vw,620px);--pw:min(70vw,420px)}
-  .word{top:18px}
-  .ctrl{position:relative;left:auto;bottom:auto;margin:6px auto 0}
-  .ctrl .hint{display:none}
-  .thumbs button{width:44px;height:44px;padding:4px}
-  .ctrl>button{display:none}
-  .info{position:relative;left:auto;bottom:auto;width:auto;margin-top:24px}
-  .lede{display:block;margin-bottom:16px}
-}
+.sun .sdot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 0 0 6px rgba(255,255,255,.25)}
+.sun .sdot.dark{background:var(--ink);box-shadow:none}
+.sun .tick{position:absolute;bottom:-20px;font-size:12px;font-weight:700;color:var(--ink-2);transform:translateX(-50%)}
+.hero h1{font-size:clamp(112px,15vw,200px);line-height:.84;letter-spacing:0}
+.hero h1 .w{display:block;overflow:hidden;padding:.08em .04em .06em;margin:-.08em -.04em -.06em}
 /* sunrise: the hero opens on a dawn sky that warms to yolk as the sun climbs the arc */
 .dawn{position:absolute;inset:0;z-index:0;pointer-events:none;animation:dawnOut 2.1s .35s cubic-bezier(.45,0,.75,1) both;
   background:linear-gradient(180deg,#2a2d55 0%,#7b4a6e 38%,#e0745a 70%,#ffb84a 100%)}
-.hero>*:not(.dawn){z-index:1}
+.hero>*:not(.dawn){position:relative;z-index:1}
 .hero .sun{position:absolute}
 @keyframes dawnOut{to{opacity:0;visibility:hidden}}
 /* hidden until the sunrise brings them in (html.rise is set in the head, removed by a safety timer) */
-html.rise .hero .info,html.rise .hero .ctrl,html.rise .sun .lbl,html.rise .stage{opacity:0}
+html.rise .hero h1 .w span{transform:translateY(140%)}
+html.rise .hero .copy>p,html.rise .hero .row,html.rise .hero .status,html.rise .deck-ui,html.rise .sun .lbl{opacity:0}
+.hero h1 .w span{display:inline-block;transform-origin:50% 100%}
+.hero p{margin-top:26px;font-size:clamp(17px,1.45vw,21px);font-weight:500;max-width:28em;line-height:1.45}
+.hero .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
 .status{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:8px 14px;border-radius:6px;background:rgba(255,255,255,.55);font-weight:700;font-size:15px}
 .dot{width:9px;height:9px;border-radius:50%;background:#8a7a5e}
 .dot.open{background:var(--leaf);box-shadow:0 0 0 4px rgba(47,143,58,.2)}
+/* the deck: their own plate photos, flick the top one aside */
+.deckwrap{position:relative;height:min(74vh,620px);display:grid;place-items:center;touch-action:pan-y}
+.deck{position:relative;width:min(30vw,390px);aspect-ratio:4/5}
+.card{position:absolute;inset:0;display:flex;flex-direction:column;padding:10px 10px 0;border:0;border-radius:10px;background:#fff;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;will-change:transform;box-shadow:0 22px 34px -14px rgba(110,60,0,.45)}
+.card.drag{cursor:grabbing}
+.card .ph{flex:1;border-radius:6px;overflow:hidden;background:var(--yolk-soft)}
+.card img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.card .lab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 4px 14px}
+.card .lab b{font-family:var(--big);font-size:clamp(17px,1.5vw,21px);line-height:1.05}
+.card .lab span{font-weight:800;white-space:nowrap}
+.deck-ui{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:14px;font-size:14px;font-weight:700;color:var(--ink-2)}
+.deck-ui button{min-height:40px;padding:0 14px;border:0;border-radius:8px;background:#fff;font-weight:800;font-size:14px;cursor:pointer;transition:transform .12s,background-color .2s}
+.deck-ui button:active{transform:translateY(1px)}
 .usual{display:none;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:18px;padding:12px 14px;border:0;border-radius:10px;background:rgba(255,255,255,.6);max-width:34em;font-size:15px}
 .usual.on{display:flex}
 .usual b{font-weight:900}
@@ -281,6 +225,9 @@ body.locked{overflow:hidden}
 
 @media (max-width:1100px){.nav{display:none}.top .locs{margin-left:auto}}
 @media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:150px}
+  .deckwrap{height:min(122vw,560px);order:2;padding-bottom:56px}
+  .deck{width:min(66vw,330px)}
   .omelet .grid,.office .grid{grid-template-columns:minmax(0,1fr)}
   .kitchens{grid-template-columns:minmax(0,1fr)}
 }
@@ -293,6 +240,7 @@ body.locked{overflow:hidden}
   .cat{scroll-margin-top:190px}
   .top .order{display:none}
   .logo{font-size:19px}
+  .hero{padding-top:156px;gap:6px}
   .sun{top:74px;height:48px}
   .sun .tick:nth-of-type(2n){display:none}
   .dishes{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
@@ -316,6 +264,7 @@ body.locked{overflow:hidden}
   .omelet .pan{order:0;margin:28px auto 8px}
 }
 @media (max-width:380px){
+  .hero h1{font-size:min(112px,28vw)}
   .sec-title,.office .sec-title{font-size:min(60px,18vw)}
 }
 @media (max-width:340px){
@@ -326,25 +275,6 @@ body.locked{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .lid,.dish img,.btn,.meal .pill{transition:none}
 }
-
-.dish .ph.plating{clip-path:circle(34% at 50% 50%)}
-.dish .ph.plating img{transform:scale(1.18)}
-
-/* from up top: the plate you were looking at lands at the head of the menu */
-.pick{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;margin-top:30px;padding:clamp(16px,2vw,22px);border-radius:16px;background:var(--yolk-soft)}
-.pick .ph{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#fde9a6}
-.pick .ph img{width:100%;height:100%;object-fit:cover}
-.pick .from{font-weight:600;font-size:14px;color:var(--ink-2)}
-.pick h3{margin-top:6px;font-family:var(--big);font-weight:400;font-size:clamp(34px,3.4vw,48px);line-height:.95}
-.pick p.d{margin-top:10px;color:var(--ink-2);max-width:34em}
-.pick .pr{margin-top:8px;font-weight:700;font-variant-numeric:tabular-nums}
-.pick .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
-.dish.hi .ph{box-shadow:0 0 0 3px var(--ink);transition:box-shadow .3s}
-.flyer{position:absolute;left:0;top:0;z-index:25;display:none;pointer-events:none;overflow:hidden;border-radius:10px;will-change:transform,width,height}
-.flyer img{position:absolute;inset:0;width:100%;height:100%}
-.flyer .a{object-fit:contain}
-.flyer .b{object-fit:cover;opacity:0}
-@media (max-width:640px){.pick{grid-template-columns:minmax(0,1fr)}.pick .ph{max-width:none}}
 </style>
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&]from=table/.test(location.search)) { document.documentElement.classList.add("rise"); setTimeout(() => document.documentElement.classList.remove("rise"), 5000); }</script>
 </head>
@@ -361,52 +291,26 @@ body.locked{overflow:hidden}
 <section class="hero" id="hero" aria-label="Big Apple Restaurant">
   <div class="dawn" id="dawn" aria-hidden="true"></div>
   <div class="sun" aria-hidden="true">
-    <svg viewBox="0 0 1000 64" preserveAspectRatio="none"><path d="M4 60 Q500 -30 996 60" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+    <svg viewBox="0 0 1000 64" preserveAspectRatio="none"><path d="M4 60 Q500 -30 996 60" fill="none" stroke="#1c1406" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
     <span class="lbl" id="sunLbl"></span>
   </div>
-  <h1 class="sr">Big Apple Restaurant: big breakfast and lunch, every day from 6 AM to 2 PM in Shrewsbury and Marlborough</h1>
-  <div class="glow" id="glowA" aria-hidden="true"></div><div class="glow" id="glowB" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div>
-  <div class="stage" id="stage" role="region" aria-roledescription="carousel" aria-label="Plates from the kitchen">
-    <div class="word" aria-hidden="true" id="word"></div>
-    <div class="rings" aria-hidden="true"><i></i><i></i></div>
-    <div class="turn" aria-hidden="true"></div>
-    <div class="steam" id="steam" aria-hidden="true"><svg viewBox="0 0 20 100"><path d="M10 98c-8-14 8-24 0-38s8-24 0-40"/></svg><svg viewBox="0 0 20 100"><path d="M10 98c8-14-8-24 0-38s-8-24 0-40"/></svg><svg viewBox="0 0 20 100"><path d="M10 98c-6-12 6-22 0-34s6-22 0-36"/></svg></div>
-    <div class="plates" id="plates"></div>
-    <div class="bits" id="bits" aria-hidden="true"></div>
-  </div>
-  <div class="info">
-    <p class="lede">Breakfast and lunch from scratch, every day 6 AM to 2 PM in Shrewsbury and Marlborough.</p>
-    <p class="dnum" id="dNum" aria-hidden="true">01 / 05</p>
-    <h2 class="dname" id="dName" aria-live="polite">Eggs Benedict</h2>
-    <p class="ddesc" id="dDesc"></p>
-    <p class="dprice" id="dPrice"></p>
-    <div class="onplate"><h3 class="sr">On the plate</h3><ul id="dBits"></ul></div>
-    <div class="row"><a class="btn order" href="#">Order pickup</a><button class="btn light" type="button" id="dOpen">See the dish</button></div>
+  <div class="copy">
+    <h1 class="big" aria-label="Big breakfast."><span class="w"><span>BIG</span></span><span class="w"><span>BREAK</span></span><span class="w"><span>FAST.</span></span></h1>
+    <p>Homemade pancakes, waffles, omelets and a full lunch menu, every day from 6 AM to 2 PM in Shrewsbury and Marlborough.</p>
+    <div class="row"><a class="btn order" href="#">Order pickup</a><a class="btn light" href="#menu">See the menu</a></div>
     <span class="status" aria-live="polite"><i class="dot" id="dot"></i><span id="statusText">Every day, 6 AM to 2 PM</span></span>
     <p class="usual" id="usual" aria-live="polite"><span><b>The usual?</b> <span id="usualTxt"></span></span><a class="link order" id="usualGo" href="#">Order it</a><button type="button" id="usualX">Forget it</button></p>
   </div>
-  <div class="ctrl">
-    <button type="button" id="dPrev" aria-label="Previous plate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="thumbs" id="thumbs" role="group" aria-label="Pick a plate"></div>
-    <button type="button" id="dNext" aria-label="Next plate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    <span class="hint" id="dHint">Drag the plates</span>
+  <div class="deckwrap" id="deckwrap" aria-label="Big Apple plates. Flick the top one aside for the next, or tap it to see the dish.">
+    <div class="deck" id="deck"></div>
+    <div class="deck-ui"><span id="deckHint">Flick the top plate aside</span><button type="button" id="deckNext">Next plate</button></div>
   </div>
 </section>
 
 <section class="menu" id="menu" aria-labelledby="h-menu">
   <div class="wrap">
     <h2 class="sec-title big" id="h-menu">The menu</h2>
-    <p class="sec-lede">Up top were five of their plates. Here's everything the kitchen makes, with its own photos. Tap a dish for the details, then order it for pickup.</p>
-    <div class="pick" id="pick" aria-live="polite">
-      <div class="ph"><img id="pkImg" alt="" width="600" height="600" decoding="async"></div>
-      <div>
-        <p class="from">The plate you were just looking at</p>
-        <h3 id="pkName">Eggs Benedict</h3>
-        <p class="d" id="pkDesc"></p>
-        <p class="pr" id="pkPrice"></p>
-        <div class="row"><a class="btn order" href="#">Order pickup</a><button class="btn light" type="button" id="pkFind">Find it in the menu</button></div>
-      </div>
-    </div>
+    <p class="sec-lede">Straight from the kitchen's own menu, with their photos. Tap a dish for the details, then order it for pickup.</p>
     <div class="bar-wrap">
       <div class="meal" role="group" aria-label="Breakfast or lunch"><span class="pill" id="mealPill"></span><button type="button" data-meal="Breakfast" aria-pressed="true">Breakfast</button><button type="button" data-meal="Lunch" aria-pressed="false">Lunch</button></div>
       <div class="chips" id="chips"></div>
@@ -527,20 +431,59 @@ const tick = () => {
 };
 tick(); setInterval(tick, 60000);
 
-/* ---------- dishes ---------- */
+/* ---------- the deck of plates ---------- */
 const allItems = () => Object.values(MENU).flat().flatMap(c => c[1]);
 const dishOf = name => allItems().find(it => it[0] === name);
 const priceOf = name => { const d = dishOf(name); return d ? d[1] : ""; };
-
-/* ---------- menu photos: each one opens from a round plate into its tile, once ---------- */
-const plateIO = !reduce && window.gsap && "IntersectionObserver" in window ? new IntersectionObserver(es => {
-  es.filter(e => e.isIntersecting).forEach((e, i) => {
-    const ph = e.target, img = ph.querySelector("img"); plateIO.unobserve(ph);
-    gsap.fromTo(ph, {clipPath:"circle(34% at 50% 50%)"}, {clipPath:"circle(72% at 50% 50%)", duration:.85, delay:i * .07, ease:"expo.out", onComplete:() => { ph.classList.remove("plating"); ph.style.clipPath = ""; }});
-    if (img) gsap.fromTo(img, {scale:1.18}, {scale:1, duration:1.1, delay:i * .07, ease:"expo.out", clearProps:"transform"});
+const deck = document.getElementById("deck"), N = STACK.length;
+deck.innerHTML = STACK.map(([n]) => `<div class="card" role="button" tabindex="0" data-n="${esc(n)}" aria-label="${esc(n)}, ${esc(money(priceOf(n)))}. Open the dish."><span class="ph"><img alt="" width="520" height="520"></span><span class="lab"><b>${esc(n)}</b><span class="tnum">${esc(money(priceOf(n)))}</span></span></div>`).join("");
+const cards = [...deck.querySelectorAll(".card")];
+cards.forEach((c, i) => setImg(c.querySelector("img"), STACK[i][1], 640, true));
+const TILT = [-3, 4, -6, 7, -2, 5, -5, 3];
+let order = cards.map((_, i) => i);
+const slot = p => ({x: p * 9, y: p * -7, rotation: TILT[p % TILT.length]});
+const lay = instant => order.forEach((ci, p) => {
+  const c = cards[ci], t = slot(Math.min(p, 4));
+  c.style.zIndex = N - p; c.tabIndex = p === 0 ? 0 : -1; c.setAttribute("aria-hidden", p === 0 ? "false" : "true");
+  if (instant || reduce || !window.gsap) { if (window.gsap) gsap.set(c, t); else c.style.transform = `translate(${t.x}px,${t.y}px) rotate(${t.rotation}deg)`; }
+  else gsap.to(c, {...t, duration:.55, ease:"power3.out", overwrite:true});
+});
+lay(true);
+const nextPlate = (dir = -1, dy = 0) => {
+  const top = cards[order[0]], finish = () => { order.push(order.shift()); lay(false); };
+  if (reduce || !window.gsap) { finish(); return; }
+  gsap.to(top, {x: dir * Math.max(innerWidth * .55, 420), y: "+=" + dy, rotation: dir * 28, duration:.32, ease:"power2.in", overwrite:true, onComplete: () => { top.style.zIndex = 0; finish(); }});
+};
+document.getElementById("deckNext").onclick = () => nextPlate(-1);
+if (matchMedia("(hover: none)").matches) document.getElementById("deckHint").textContent = "Swipe the top plate aside";
+{
+  let g = null, sx = 0, sy = 0, lx = 0, lt = 0, vx = 0, moved = 0;
+  deck.addEventListener("pointerdown", e => {
+    const c = e.target.closest(".card"); if (!c || c !== cards[order[0]]) return;
+    g = c; sx = lx = e.clientX; sy = e.clientY; lt = performance.now(); vx = 0; moved = 0;
+    c.setPointerCapture(e.pointerId); c.classList.add("drag"); if (window.gsap) gsap.killTweensOf(c);
   });
-}, {rootMargin:"0px 0px -12% 0px"}) : null;
-const revealTiles = () => { if (!plateIO) return; cats.querySelectorAll(".dish .ph").forEach(ph => { ph.classList.add("plating"); plateIO.observe(ph); }); };
+  deck.addEventListener("pointermove", e => {
+    if (!g) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy, t = performance.now();
+    vx = (e.clientX - lx) / Math.max(8, t - lt); lx = e.clientX; lt = t; moved = Math.max(moved, Math.abs(dx) + Math.abs(dy));
+    if (window.gsap) gsap.set(g, {x: dx, y: dy * .5, rotation: TILT[0] + dx * .06});
+  });
+  const up = e => {
+    if (!g) return; const c = g; g = null; c.classList.remove("drag");
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (moved < 6) { lay(true); const d = dishOf(c.dataset.n); if (d) openDish(d[0], d[1], d[2], d[3], c); return; }
+    if (Math.abs(dx) > 110 || Math.abs(vx) > .7) nextPlate(Math.sign(dx || vx), dy * .3);
+    else if (window.gsap && !reduce) gsap.to(c, {...slot(0), duration:.7, ease:"elastic.out(1,.6)"});
+    else lay(true);
+  };
+  deck.addEventListener("pointerup", up); deck.addEventListener("pointercancel", up);
+  deck.addEventListener("keydown", e => {
+    const c = e.target.closest(".card"); if (!c) return;
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const d = dishOf(c.dataset.n); if (d) openDish(d[0], d[1], d[2], d[3], c); }
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { nextPlate(e.key === "ArrowRight" ? 1 : -1); setTimeout(() => cards[order[0]].focus({preventScroll:true}), 400); }
+  });
+}
 
 /* ---------- menu ---------- */
 const flat = []; let meal = "Breakfast";
@@ -554,7 +497,6 @@ const drawMenu = () => {
   cats.querySelectorAll("img[data-c]").forEach(img => setImg(img, flat[+img.dataset.c][3], 520, true));
   chips.innerHTML = MENU[meal].map(([cat], i) => `<button class="chip" type="button" data-t="${slug(cat)}" aria-current="${i === 0}">${esc(cat)}</button>`).join("");
   cats.querySelectorAll(".cat").forEach(c => catIO.observe(c));
-  revealTiles();
 };
 let jumping = false;
 const markChip = id => chips.querySelectorAll(".chip").forEach(c => { const on = c.dataset.t === id; c.setAttribute("aria-current", on); if (on) chips.scrollTo({left:c.offsetLeft - chips.clientWidth / 2 + c.offsetWidth / 2, behavior:reduce ? "auto" : "smooth"}); });
@@ -713,208 +655,27 @@ const top = document.getElementById("top"), pbar = document.getElementById("pbar
 let heroH = hero.offsetHeight, docH = document.documentElement.scrollHeight, vh = innerHeight, ticking = false, wS = null, wB = null;
 const measure = () => { heroH = hero.offsetHeight; docH = document.documentElement.scrollHeight; vh = innerHeight; };
 addEventListener("resize", measure); addEventListener("load", measure); setInterval(measure, 2000);
-const onScroll = () => { ticking = false; const y = scrollY, s = y > heroH - 80, b = y > heroH * .8 && y + vh < docH - 300; if (s !== wS) { top.classList.toggle("solid", s); wS = s; } top.classList.toggle("tint", y > 8 && !s); if (b !== wB) { pbar.classList.toggle("show", b); wB = b; } };
+const onScroll = () => { ticking = false; const y = scrollY, s = y > heroH - 80, b = y > heroH * .8 && y + vh < docH - 300; if (s !== wS) { top.classList.toggle("solid", s); wS = s; } if (b !== wB) { pbar.classList.toggle("show", b); wB = b; } };
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true}); onScroll();
-
-/* ---------- the pass, night diner: their plates turn on a chrome turntable. Drag, swipe, arrows, thumbnails or keys.
-   Motion: transform and opacity only, the plates lead, everything else rides along, any move can interrupt the last. ---------- */
-const PASS = [
-  {n:"Eggs Benedict", word:"BENEDICT", img:"hero/eggs-benedict.webp", gc:"#ffab1a", wc:"#ffc94a", hot:true,
-   bits:[["potato",-0.64,0.12,90,.9],["potato",0.62,-0.36,66,.5],["parsley",0.6,0.3,100,1.1],["potato",-0.48,-0.46,52,.35]], on:[["potato","Home fries"],["parsley","Parsley"]]},
-  {n:"Chicken & waffles", word:"WAFFLES", img:"hero/chicken-waffles.webp", gc:"#e8741c", wc:"#ffa152", hot:true,
-   bits:[["butter",-0.64,0.12,84,.9],["butter",0.62,-0.36,60,.45]], on:[["butter","Maple butter"]]},
-  {n:"Açaí bowl", word:"AÇAÍ", img:"hero/acai-bowl.webp", gc:"#a13fd0", wc:"#d391ff", hot:false, desc:"Açaí topped with banana, strawberries, blueberries and granola.",
-   bits:[["strawberry",-0.64,0.12,96,1],["blueberry",0.62,-0.36,74,.5],["banana",0.6,0.3,92,1.1],["blueberry",-0.48,-0.46,54,.35]], on:[["strawberry","Strawberries"],["blueberry","Blueberries"],["banana","Banana"]]},
-  {n:"Veggie burrito", word:"BURRITO", img:"hero/veggie-burrito.webp", gc:"#5fb33a", wc:"#9fe07a", hot:true,
-   bits:[["pepper",-0.64,0.12,94,1],["potato",0.62,-0.36,66,.5],["pepper",0.6,0.3,74,1.1]], on:[["pepper","Peppers"],["potato","Potato"]]},
-  {n:"Hamburger", word:"BURGER", img:"hero/hamburger.webp", gc:"#e5352a", wc:"#ff7a66", hot:true,
-   bits:[["lettuce",-0.64,0.12,100,1],["tomato",0.62,-0.36,74,.5],["cucumber",0.6,0.3,84,1.1]], on:[["lettuce","Lettuce"],["tomato","Tomato"],["cucumber","Pickle"]]}
-];
-const pass = (() => {
-  const stage = document.getElementById("stage"), platesEl = document.getElementById("plates"), bitsEl = document.getElementById("bits"), wordEl = document.getElementById("word");
-  const glows = [document.getElementById("glowA"), document.getElementById("glowB")], steam = document.getElementById("steam"), thumbs = document.getElementById("thumbs");
-  const infoEl = document.querySelector(".hero .info"), ctrlEl = document.querySelector(".hero .ctrl"), N = PASS.length, G = !!window.gsap;
-  let cur = 0, tl = null, auto = null, touched = false, inView = true, held = false, bitNodes = [], bobs = [], glowI = 0, geo = {cx: 0, cy: 0, w: 400};
-  const two = n => String(n).padStart(2, "0"), mod = n => (n % N + N) % N, narrow = () => innerWidth <= 900;
-  platesEl.innerHTML = PASS.map((d, i) => `<button class="plate" type="button" tabindex="${i ? -1 : 0}" aria-label="${esc(d.n)}, ${esc(money(priceOf(d.n)))}. See the dish."><img src="${d.img}" alt="" decoding="async" ${i > 1 && i < N - 1 ? 'loading="lazy"' : ""}></button>`).join("");
-  const plates = [...platesEl.children];
-  thumbs.innerHTML = PASS.map((d, i) => `<button type="button" aria-label="${esc(d.n)}" aria-current="${i === 0}"><img src="${d.img}" alt="" decoding="async"></button>`).join("");
-  const thumbBtns = [...thumbs.children];
-  const slotOf = i => { let d = mod(i - cur); if (d > N / 2) d -= N; return d; };
-  /* all reads happen here, once per layout, never per frame */
-  const measure = () => {
-    const W = stage.clientWidth, H = stage.clientHeight, w = plates[0].offsetWidth || 400;
-    const cx = narrow() ? W / 2 : (infoEl.offsetLeft + infoEl.offsetWidth + W) / 2, cy = H * (narrow() ? .58 : .52);
-    geo = {W, H, w, cx, cy};
-    stage.style.setProperty("--cx", cx + "px"); stage.style.setProperty("--cy", cy + "px");
-    const r = stage.getBoundingClientRect(), hr = stage.parentElement.getBoundingClientRect();
-    glows.forEach(g => { g.style.setProperty("--gx", (r.left - hr.left + cx) + "px"); g.style.setProperty("--gy", (r.top - hr.top + cy) + "px"); g.style.setProperty("--gr", Math.round(w * 1.25) + "px"); });
-    if (!narrow()) ctrlEl.style.left = cx - ctrlEl.offsetWidth / 2 + "px"; else ctrlEl.style.left = "";
-  };
-  const place = d => { const a = Math.abs(d), sp = narrow() ? geo.W * .5 : geo.w * .7;
-    return {x: d * sp, y: a === 1 ? -geo.w * .2 : -geo.w * .28, scale: a === 0 ? 1 : a === 1 ? .44 : .3, opacity: a === 0 ? 1 : a === 1 ? .82 : 0, rotation: d * -4, zIndex: 10 - a}; };
-  const layPlates = (dur, ease) => plates.forEach((el, i) => {
-    const s = slotOf(i), t = place(s); if (s === 0) t.y = 0;
-    el.tabIndex = s === 0 ? 0 : -1; el.setAttribute("aria-hidden", s === 0 ? "false" : "true");
-    if (!G || !dur) { if (G) gsap.set(el, t); else Object.assign(el.style, {transform: `translate(${t.x}px,${t.y}px) scale(${t.scale})`, opacity: t.opacity, zIndex: t.zIndex}); return; }
-    gsap.set(el, {zIndex: t.zIndex}); gsap.to(el, {...t, duration: dur, ease, overwrite: true});
-  });
-  const wordHTML = d => `<span>${[...d.word].map(c => `<i>${esc(c)}</i>`).join("")}</span>`;
-  let sizes = [];
-  const fitWords = () => { const keep = wordEl.innerHTML; wordEl.style.fontSize = "100px";
-    sizes = PASS.map(d => { wordEl.innerHTML = wordHTML(d); const w = wordEl.firstElementChild.getBoundingClientRect().width || 1; return Math.min(narrow() ? 150 : geo.H * .4, Math.floor(100 * geo.W * .94 / w)); });
-    wordEl.innerHTML = keep; wordEl.style.fontSize = sizes[cur] + "px"; };
-  const fitWord = fitWords;
-  const setWord = d => { wordEl.style.setProperty("--wc", d.wc); wordEl.innerHTML = wordHTML(d); wordEl.style.fontSize = (sizes[PASS.indexOf(d)] || 200) + "px"; return wordEl.querySelectorAll("i"); };
-  const setGlow = (d, dur) => { const next = glows[1 - glowI], prev = glows[glowI]; next.style.setProperty("--gc", d.gc); glowI = 1 - glowI;
-    if (G && dur) { gsap.to(next, {opacity: 1, duration: dur, ease: "power2.inOut", overwrite: true}); gsap.to(prev, {opacity: 0, duration: dur, ease: "power2.inOut", overwrite: true}); }
-    else { next.style.opacity = 1; prev.style.opacity = 0; } };
-  const groups = PASS.map(d => d.bits.map(([nm, x, y, sz, depth]) => {
-    const el = document.createElement("div"); el.className = "bit"; el.style.visibility = "hidden";
-    el.innerHTML = `<span><img src="hero/bits/${nm}.webp" alt="" decoding="async"></span>`; bitsEl.append(el);
-    el._d = {x, y, sz, depth}; if (G) { el._qx = gsap.quickTo(el.firstChild, "x", {duration: .8, ease: "power3"}); el._qy = gsap.quickTo(el.firstChild, "y", {duration: .8, ease: "power3"}); }
-    return el; }));
-  const placeBits = nodes => { const k = narrow() ? .62 : 1; nodes.forEach(el => { const {x, y, sz, depth} = el._d;
-    el.style.width = sz * k + "px"; el._p = {px: geo.cx + x * geo.w - sz * k / 2, py: geo.cy + y * geo.w - sz * k / 2, depth, r: x * 30, dx: x};
-    if (G) gsap.set(el, {x: el._p.px, y: el._p.py, rotation: el._p.r}); else el.style.transform = `translate(${el._p.px}px,${el._p.py}px)`; }); };
-  const makeBits = d => {
-    bobs.forEach(t => t.kill()); bobs = [];
-    groups.forEach((g, i) => { if (PASS[i] !== d) g.forEach(el => { el.style.visibility = "hidden"; }); });
-    bitNodes = groups[PASS.indexOf(d)]; placeBits(bitNodes); bitNodes.forEach(el => { el.style.visibility = ""; if (G) gsap.set(el, {opacity: 1, scale: 1}); });
-  };
-  const bob = () => { bobs.forEach(t => t.kill()); if (!G || reduce) return;
-    bobs = bitNodes.map((el, i) => gsap.to(el, {y: el._p.py + (i % 2 ? 12 : -12), rotation: el._p.r + (i % 2 ? -6 : 6), duration: 2.6 + i * .45, ease: "sine.inOut", yoyo: true, repeat: -1})); };
-  const setInfo = d => {
-    const it = dishOf(d.n);
-    document.getElementById("dNum").textContent = `${two(cur + 1)} / ${two(N)}`;
-    document.getElementById("dName").textContent = d.n;
-    document.getElementById("dDesc").textContent = (it && it[2]) || d.desc || "";
-    document.getElementById("dPrice").textContent = it ? money(it[1]) : "";
-    document.getElementById("dBits").innerHTML = d.on.map(([b, l]) => `<li><img src="hero/bits/${b}.webp" alt="" width="26" height="26">${esc(l)}</li>`).join("");
-    thumbBtns.forEach((b, i) => b.setAttribute("aria-current", i === cur));
-    steam.classList.toggle("on", !!d.hot);
-    stage.dispatchEvent(new CustomEvent("plate", {detail: d}));
-  };
-  const goTo = target => {
-    target = mod(target); if (target === cur) return;
-    let dir = mod(target - cur); if (dir > N / 2) dir -= N;
-    if (tl) tl.progress(1);                     /* a new move always wins: finish the old one at once */
-    const d = PASS[target]; cur = target;
-    if (!G || reduce) { setGlow(d, 0); setWord(d); setInfo(d); layPlates(0); makeBits(d); return; }
-    const oldBits = bitNodes, oldChars = wordEl.querySelectorAll("i"), info = document.querySelectorAll("#dNum,#dName,#dDesc,#dPrice,#dBits");
-    tl = gsap.timeline({onComplete: () => { tl = null; bob(); }});
-    tl.to(oldBits, {opacity: 0, scale: .7, duration: .22, ease: "power2.in"}, 0)
-      .to(oldChars, {yPercent: -105, duration: .28, ease: "power2.in", stagger: .012}, 0)
-      .to(info, {opacity: 0, duration: .18, ease: "power1.in"}, 0)
-      .add(() => { layPlates(.85, "power3.inOut"); setGlow(d, .8); }, 0)
-      .add(() => { const ch = setWord(d); setInfo(d); makeBits(d);
-        gsap.fromTo(ch, {yPercent: 105}, {yPercent: 0, duration: .65, ease: "power3.out", stagger: {each: .035, ease: "power1.in"}});
-        gsap.fromTo(info, {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: .45, ease: "power2.out", stagger: .04});
-        gsap.fromTo(bitNodes, {opacity: 0, scale: .6, x: (i, el) => el._p.px - el._p.dx * 60}, {opacity: 1, scale: 1, x: (i, el) => el._p.px, duration: .7, ease: "power3.out", stagger: .06}); }, .3)
-      .to({}, {duration: .75}, .3);
-  };
-  const go = dir => goTo(cur + dir);
-  /* the plates follow the finger a little, then settle or turn */
-  const followX = G ? gsap.quickTo(platesEl, "x", {duration: .35, ease: "power3"}) : () => {};
-  let x0 = null, moved = 0;
-  stage.addEventListener("pointerdown", e => { if (e.button) return; x0 = e.clientX; moved = 0; });
-  addEventListener("pointermove", e => { if (x0 === null) return; moved = e.clientX - x0; if (Math.abs(moved) > 6) followX(Math.max(-140, Math.min(140, moved * .35))); });
-  const up = () => { if (x0 === null) return; const m = moved; x0 = null; followX(0); if (Math.abs(m) > 50) { stop(); go(m < 0 ? 1 : -1); } };
-  addEventListener("pointerup", up); addEventListener("pointercancel", up);
-  stage.addEventListener("click", e => { if (Math.abs(moved) > 8) return; const b = e.target.closest(".plate"); if (!b) return; const s = slotOf(plates.indexOf(b));
-    if (s === 0) { const it = dishOf(PASS[cur].n); if (it) openDish(it[0], it[1], it[2], it[3], b); } else { stop(); go(s); } });
-  /* bits lean away from the pointer: one quickTo per bit, no per-frame style writes of our own */
-  if (G && !reduce && matchMedia("(hover: hover)").matches) stage.addEventListener("pointermove", e => {
-    const mx = (e.clientX - geo.cx - stage.getBoundingClientRect().left) / geo.W, my = (e.clientY - geo.cy - stage.getBoundingClientRect().top) / geo.H;
-    bitNodes.forEach(el => { el._qx(mx * -50 * el._p.depth); el._qy(my * -36 * el._p.depth); });
-  });
-  document.getElementById("dNext").onclick = () => { stop(); go(1); };
-  document.getElementById("dPrev").onclick = () => { stop(); go(-1); };
-  thumbBtns.forEach((b, i) => b.onclick = () => { stop(); goTo(i); });
-  document.getElementById("dOpen").onclick = e => { const it = dishOf(PASS[cur].n); if (it) openDish(it[0], it[1], it[2], it[3], e.currentTarget); };
-  stage.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); stop(); go(e.key === "ArrowRight" ? 1 : -1); setTimeout(() => plates[cur].focus({preventScroll:true}), 450); } });
-  if (matchMedia("(hover: none)").matches) document.getElementById("dHint").textContent = "Swipe the plates";
-  const stop = () => { touched = true; clearInterval(auto); };
-  new IntersectionObserver(es => { inView = es[0].isIntersecting; }).observe(stage);
-  const startAuto = () => { if (reduce || touched) return; clearInterval(auto); auto = setInterval(() => { if (inView && !held && !tl && !document.hidden && !document.body.classList.contains("locked") && x0 === null) go(1); }, 6500); };
-  let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { measure(); fitWord(); layPlates(0); makeBits(PASS[cur]); bob(); }, 120); });
-  /* first paint */
-  measure(); fitWords(); const d0 = PASS[0]; setGlow(d0, 0); setWord(d0); setInfo(d0); layPlates(0); makeBits(d0);
-  document.fonts && document.fonts.ready.then(() => { measure(); fitWords(); });
-  addEventListener("load", () => { measure(); layPlates(0); makeBits(PASS[cur]); if (!tl) bob(); });
-  return {
-    hide(){ if (!G) return; gsap.set(plates, {opacity: 0}); gsap.set(bitNodes, {opacity: 0}); gsap.set(wordEl.querySelectorAll("i"), {yPercent: 105}); gsap.set(glows, {opacity: 0}); },
-    enter(){ const t = gsap.timeline();
-      t.to(glows[glowI], {opacity: 1, duration: 1.2, ease: "power2.out"}, 0)
-       .to(wordEl.querySelectorAll("i"), {yPercent: 0, duration: .8, ease: "power3.out", stagger: {each: .045, ease: "power1.in"}}, .05)
-       .add(() => plates.forEach((el, i) => { const s = slotOf(i), p = place(s); if (s === 0) p.y = 0; gsap.fromTo(el, {y: p.y + 120, opacity: 0}, {...p, duration: 1, ease: "power3.out", delay: Math.abs(s) * .1}); }), .2)
-       .add(() => gsap.fromTo(bitNodes, {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .7, ease: "power3.out", stagger: .07}), .65);
-      return t; },
-    idle(){ bob(); startAuto(); },
-    front(){ return plates[cur]; }, dish(){ return PASS[cur]; }, busy(){ return !!tl; }, hold(v){ held = v; }
-  };
-})();
-
-/* ---------- from up top: the plate in front rides down with you and lands at the head of the menu ---------- */
-(() => {
-  const stageEl = document.getElementById("stage"), pick = document.getElementById("pick"), pkImg = document.getElementById("pkImg"), ph = pick.querySelector(".ph");
-  let flying = false;
-  const mealOf = name => Object.keys(MENU).find(m => MENU[m].some(([, its]) => its.some(it => it[0] === name)));
-  const fill = d => { const it = dishOf(d.n); if (!it) return; pkImg.removeAttribute("srcset"); setImg(pkImg, it[3], 600, true); pkImg.alt = it[0];
-    document.getElementById("pkName").textContent = it[0]; document.getElementById("pkDesc").textContent = it[2] || d.desc || ""; document.getElementById("pkPrice").textContent = money(it[1]); };
-  fill(pass.dish()); stageEl.addEventListener("plate", e => { if (!flying) fill(e.detail); });
-  document.getElementById("pkFind").onclick = () => {
-    const n = pass.dish().n, m = mealOf(n); if (m && m !== meal) { const b = mealBtns.find(x => x.dataset.meal === m); b && b.click(); }
-    requestAnimationFrame(() => { const t = [...cats.querySelectorAll(".dish")].find(x => flat[+x.dataset.i][0] === n); if (!t) return;
-      t.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "center"}); t.classList.add("hi"); setTimeout(() => t.classList.remove("hi"), 2600); t.focus({preventScroll:true}); });
-  };
-  if (reduce || !window.gsap) return;
-  const fly = document.createElement("div"); fly.className = "flyer"; fly.setAttribute("aria-hidden", "true");
-  fly.innerHTML = '<img alt="" class="a" decoding="async"><img alt="" class="b" decoding="async">'; document.body.append(fly);
-  const [ia, ib] = fly.querySelectorAll("img"), ease = gsap.parseEase("power2.inOut");
-  let plate = null, sm = 0, raf = 0, shown = false;
-  const lerp = (a, b, t) => a + (b - a) * t, clamp = v => Math.min(1, Math.max(0, v));
-  const doc = el => { const r = el.getBoundingClientRect(); return {x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height}; };
-  const land = () => { if (shown) { fly.style.display = "none"; shown = false; } };
-  const park = () => { land(); if (plate) plate.style.visibility = ""; pkImg.style.opacity = ""; plate = null; flying = false; pass.hold(false); };
-  const frame = () => {
-    raf = 0;
-    if (innerWidth <= 900) { sm = 0; park(); return; }   /* on phones the dish text sits under the plate, so the card just waits below */
-    if (!plate) { if (scrollY < 4 || pass.busy()) { sm = 0; return; } plate = pass.front(); fill(pass.dish()); ia.src = plate.querySelector("img").src; ib.src = pkImg.currentSrc || pkImg.src; }
-    const f = doc(plate), t = doc(ph), a = Math.max(20, f.y - innerHeight * .2), b = t.y - innerHeight * .3;
-    const goal = b - a < 160 ? 0 : clamp((scrollY - a) / (b - a));
-    sm += (goal - sm) * .22; if (Math.abs(goal - sm) < .002) sm = goal; else raf = requestAnimationFrame(frame);
-    if (sm <= 0) { park(); return; }
-    flying = true; pass.hold(true); plate.style.visibility = "hidden"; pkImg.style.opacity = "0";
-    if (sm >= 1) { land(); pkImg.style.opacity = ""; return; }
-    if (!shown) { fly.style.display = "block"; shown = true; }
-    const e = ease(sm), lift = Math.sin(Math.PI * e);
-    fly.style.width = lerp(f.w, t.w, e) + "px"; fly.style.height = lerp(f.h, t.h, e) + "px";
-    fly.style.transform = `translate(${lerp(f.x, t.x, e)}px,${lerp(f.y, t.y, sm)}px) rotate(${lift * -8}deg) scale(${1 + lift * .05})`;
-    fly.style.borderRadius = e > .6 ? "10px" : "0";
-    ia.style.opacity = 1 - clamp((e - .55) / .3); ib.style.opacity = clamp((e - .55) / .3);
-  };
-  const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  addEventListener("scroll", go, {passive:true}); addEventListener("resize", go);
-})();
 
 /* ---------- the opening: sunrise. Dawn sky, the arc draws, the sun climbs to right now, the sky warms to yolk, the words come up ---------- */
 const heroIn = () => {
   const dawn = document.getElementById("dawn"), arc = sunEl.querySelector("svg path"), target = sunF(), open = now() >= HOURS[0] && now() < HOURS[1];
-  const rest = document.querySelectorAll(".hero .info, .hero .ctrl");
-  if (!window.gsap || document.hidden || params.get("from") === "table") { document.documentElement.classList.remove("rise"); pass.idle(); return; }
+  const words = document.querySelectorAll(".hero h1 .w span"), rest = document.querySelectorAll(".hero .copy > p, .hero .row, .hero .status, .deck-ui");
+  if (!window.gsap || document.hidden || params.get("from") === "table") { document.documentElement.classList.remove("rise"); return; }
   if (reduce) return;   /* the dawn still fades out in CSS; nothing moves */
   sunHold = true;
-  const sun = {f:0}, tl = gsap.timeline({onComplete: () => { sunHold = false; tick(); pass.idle(); }});
+  const sun = {f:0}, tl = gsap.timeline({onComplete: () => { sunHold = false; tick(); }});
   document.documentElement.classList.remove("rise");
-  gsap.set(lbl, {opacity:0}); gsap.set(rest, {opacity:0}); gsap.set("#stage", {opacity:1}); pass.hide(); placeSun(0, false);
+  gsap.set(lbl, {opacity:0}); gsap.set(words, {y:0, yPercent:140}); gsap.set(rest, {opacity:0}); placeSun(0, false);
   tl.fromTo(arc, {clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0 0% 0 0)", duration:.8, ease:"power2.out"}, 0)
     .fromTo("#sunDot", {scale:0}, {scale:1, duration:.3, ease:"back.out(2.5)"}, .15)
     .to(sun, {f:target, duration:.7 + target * 1.5, ease:"power1.inOut", onUpdate:() => placeSun(sun.f)}, .35)
     .add(() => placeSun(target, !open))
     .to(lbl, {opacity:1, duration:.25})
-    .add(pass.enter(), 1.0)
+    .fromTo(words, {yPercent:140}, {yPercent:0, duration:.6, ease:"back.out(1.5)", stagger:.12}, 1.05)
     .fromTo(rest, {opacity:0, y:14}, {opacity:1, y:0, duration:.7, ease:"expo.out", stagger:.07}, 1.65);
+  order.forEach((ci, p) => { const t = slot(Math.min(p, 4)); tl.fromTo(cards[ci], {x: t.x + 60, y: t.y + 340, rotation: t.rotation + (p % 2 ? 14 : -14), opacity:0}, {...t, opacity:1, duration:.9, ease:"power3.out"}, 1.3 + (N - 1 - p) * .08); });
 };
 heroIn();
 }
