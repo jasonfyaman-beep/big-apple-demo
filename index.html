@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@1&display=swap">
 <meta name="description" content="Homemade pancakes, waffles, omelets and lunch, 6 AM to 2 PM every day. Big Apple Restaurant in Shrewsbury and Marlborough, MA. Order pickup online.">
-<meta name="theme-color" content="#ffc72c">
+<meta name="theme-color" content="#17100a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffc72c'/%3E%3Ccircle cx='32' cy='36' r='17' fill='%23d62718'/%3E%3Cpath d='M33 19c4-7 11-8 14-6-3 5-8 7-14 6z' fill='%232f8f3a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://wsrv.nl">
 <style>
@@ -67,61 +67,82 @@ button{font:inherit;color:inherit}
 .locs button{min-height:34px;padding:0 12px;border:0;border-radius:6px;background:none;font-weight:800;font-size:14px;cursor:pointer}
 .locs button[aria-pressed=true]{background:var(--ink);color:var(--yolk)}
 /* ---------- hero ---------- */
-/* ---------- hero: the pass. Their plates turn on a tray, the page takes each plate's colour ---------- */
-:root{--hero-bg:#ffc72c;--hero-ink:#1c1406;--hero-word:#fff0b8;--hero-btn:var(--red);--hero-soft:rgba(255,255,255,.55)}
-.hero{position:relative;min-height:100vh;min-height:100svh;background:var(--hero-bg);color:var(--hero-ink);overflow:hidden;padding:0 var(--gut)}
-.sun{position:absolute;left:var(--gut);right:var(--gut);top:78px;height:64px;pointer-events:none;color:var(--hero-ink)}
-.sun svg{width:100%;height:100%;overflow:visible}
-.sun .lbl{position:absolute;font-weight:700;font-size:13px;transform:translate(-50%,-100%);white-space:nowrap;padding:3px 8px;border-radius:4px;background:var(--hero-ink);color:var(--hero-bg)}
+/* ---------- hero: night diner. Their plates turn on a chrome turntable under a warm light in each plate's colour ---------- */
+:root{--night:#17100a;--cream:#f6ead8;--hero-bg:#17100a;--hero-ink:#f6ead8;--hero-btn:var(--red)}
+.hero{position:relative;min-height:100vh;min-height:100svh;background:var(--night);color:var(--cream);overflow:hidden;padding:0 var(--gut);isolation:isolate}
+.hero .glow{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;will-change:opacity;
+  background:radial-gradient(circle at var(--gx,60%) var(--gy,55%),var(--gc) 0,color-mix(in srgb,var(--gc) 45%,transparent) calc(var(--gr) * .32),color-mix(in srgb,var(--gc) 12%,transparent) calc(var(--gr) * .7),transparent var(--gr))}
+.hero .vig{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(130% 95% at 55% 50%,transparent 50%,rgba(0,0,0,.6))}
+.sun{position:absolute;left:var(--gut);right:var(--gut);top:78px;height:64px;pointer-events:none;color:var(--cream)}
+.sun svg{width:100%;height:100%;overflow:visible;opacity:.55}
+.sun .lbl{position:absolute;font-weight:700;font-size:13px;transform:translate(-50%,-100%);white-space:nowrap;padding:3px 8px;border-radius:4px;background:var(--cream);color:var(--night)}
 .sun .lbl.l{transform:translate(0,-100%)}.sun .lbl.r{transform:translate(-100%,-100%)}
-.sun .sdot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;border:3px solid var(--hero-ink);box-shadow:0 0 0 6px rgba(255,255,255,.25)}
-.sun .sdot.dark{background:var(--hero-ink);box-shadow:none}
-.sun .tick{position:absolute;bottom:-20px;font-size:12px;font-weight:600;color:var(--hero-ink);opacity:.7;transform:translateX(-50%)}
+.sun .sdot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#ffd36b;box-shadow:0 0 0 5px rgba(255,211,107,.18),0 0 26px 6px rgba(255,190,60,.45)}
+.sun .sdot.dark{background:var(--night);box-shadow:inset 0 0 0 2px var(--cream)}
+.sun .tick{position:absolute;bottom:-20px;font-size:12px;font-weight:600;color:var(--cream);opacity:.55;transform:translateX(-50%)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.stage{position:absolute;left:0;right:0;top:150px;bottom:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.word{position:absolute;left:0;right:0;top:2%;text-align:center;font-family:var(--big);line-height:.8;color:var(--hero-word);white-space:nowrap;pointer-events:none}
+.stage{position:absolute;left:0;right:0;top:150px;bottom:0;z-index:1;touch-action:pan-y;user-select:none;-webkit-user-select:none;--pw:clamp(280px,min(34vw,54vh),580px)}
+.word{position:absolute;left:0;right:0;top:0;text-align:center;font-family:var(--big);line-height:.8;white-space:nowrap;pointer-events:none;color:var(--wc,#ffc72c);opacity:.92}
 .word span{display:inline-block;overflow:hidden;padding:.06em 0 .02em}
-.word i{display:inline-block;font-style:normal}
-.tray{position:absolute;left:50%;top:57%;width:min(64vw,940px);aspect-ratio:4.2;transform:translate(-50%,-50%);border-radius:50%;background:rgba(28,20,6,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
-.tray::after{content:"";position:absolute;inset:9%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(28,20,6,.08)}
-.plates{position:absolute;inset:0}
-.plates .plate{position:absolute;left:50%;top:54%;width:var(--pw);aspect-ratio:1;margin:calc(var(--pw) / -2) 0 0 calc(var(--pw) / -2);padding:0;border:0;background:none;cursor:pointer;will-change:transform}
-.plates .plate img{width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 26px 24px rgba(28,20,6,.32))}
-.plates .plate:focus-visible{outline:3px solid var(--hero-ink);outline-offset:-10px;border-radius:50%}
-.stage{--pw:clamp(280px,min(36vw,56vh),600px)}
-.bits{position:absolute;inset:0;pointer-events:none}
-.bit{position:absolute;left:0;top:0;will-change:transform}
-.bit img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 10px rgba(28,20,6,.22))}
+.word i{display:inline-block;font-style:normal;will-change:transform}
+/* the turntable: chrome rim, dark top, a dashed groove */
+.turn{position:absolute;left:var(--cx);top:var(--cy);width:calc(var(--pw) * 1.3);aspect-ratio:3.6;transform:translate(-50%,-14%);border-radius:50%;pointer-events:none;
+  background:linear-gradient(180deg,#f1efea 0,#8d8a86 30%,#e6e4df 52%,#5a5753 78%,#c9c6c0 100%);box-shadow:0 36px 60px -20px rgba(0,0,0,.9)}
+.turn::before{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#3b2d21 0,#1f160e 55%,#100a06 100%)}
+.turn::after{content:"";position:absolute;inset:16%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(246,234,216,.1)}
+.rings{position:absolute;left:var(--cx);top:var(--cy);width:0;height:0;pointer-events:none}
+.rings i{position:absolute;left:50%;top:50%;border-radius:50%;border:1px dashed rgba(246,234,216,.13);transform:translate(-50%,-50%);animation:orbit 90s linear infinite}
+.rings i:nth-child(1){width:calc(var(--pw) * 1.12);height:calc(var(--pw) * 1.12)}
+.rings i:nth-child(2){width:calc(var(--pw) * 1.5);height:calc(var(--pw) * 1.5);border-style:solid;border-color:rgba(246,234,216,.06);animation-duration:140s;animation-direction:reverse}
+@keyframes orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.plates{position:absolute;inset:0;will-change:transform}
+.plates .plate{position:absolute;left:var(--cx);top:var(--cy);width:var(--pw);aspect-ratio:1;margin:calc(var(--pw) / -2) 0 0 calc(var(--pw) / -2);padding:0;border:0;background:none;cursor:pointer;will-change:transform,opacity}
+.plates .plate img{width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.plates .plate:focus-visible{outline:2px solid var(--cream);outline-offset:-12px;border-radius:50%}
+/* steam over the hot plates */
+.steam{position:absolute;left:var(--cx);top:var(--cy);width:calc(var(--pw) * .5);height:calc(var(--pw) * .42);transform:translate(-50%,-112%);pointer-events:none;opacity:0;transition:opacity .6s}
+.steam.on{opacity:1}
+.steam svg{position:absolute;bottom:0;width:22%;height:100%;overflow:visible}
+.steam path{fill:none;stroke:rgba(246,234,216,.22);stroke-width:7;stroke-linecap:round;filter:blur(2px)}
+.steam svg{animation:steam 3.6s ease-out infinite;opacity:0}
+.steam svg:nth-child(1){left:18%}.steam svg:nth-child(2){left:42%;animation-delay:1.2s}.steam svg:nth-child(3){left:64%;animation-delay:2.3s}
+@keyframes steam{0%{transform:translateY(20%) scaleY(.6);opacity:0}25%{opacity:1}100%{transform:translateY(-28%) scaleY(1.1);opacity:0}}
+.bits{position:absolute;inset:0;pointer-events:none;will-change:transform}
+.bit{position:absolute;left:0;top:0;will-change:transform,opacity}
+.bit span{display:block;will-change:transform}
+.bit img{display:block;width:100%;height:auto}
 .info{position:absolute;left:var(--gut);bottom:clamp(28px,5vh,56px);width:min(340px,26vw);z-index:3}
-.lede{display:none;font-weight:600;font-size:15px;opacity:.85;max-width:24em}
-.dnum{margin-top:0;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;opacity:.75}
-.dname{margin-top:6px;font-family:var(--big);font-weight:400;font-size:clamp(40px,3.6vw,56px);line-height:.92}
-.ddesc{margin-top:10px;font-size:16px;line-height:1.45;max-width:26em}
+.lede{display:none;font-weight:600;font-size:15px;opacity:.8;max-width:24em}
+.dnum{font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;opacity:.6}
+.dname{margin-top:6px;font-family:var(--big);font-weight:400;font-size:clamp(40px,3.6vw,56px);line-height:.92;color:var(--cream)}
+.ddesc{margin-top:10px;font-size:16px;line-height:1.45;max-width:26em;opacity:.78}
 .dprice{margin-top:8px;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
-.info .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.info .btn.order{background:var(--hero-btn)}
-.info .status{background:var(--hero-soft);color:#1c1406}
 .onplate ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px}
-.onplate li{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px}
+.onplate li{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;opacity:.85}
 .onplate li img{width:26px;height:26px;object-fit:contain}
-.ctrl{position:absolute;left:50%;width:max-content;bottom:clamp(28px,5vh,56px);display:flex;align-items:center;gap:14px;z-index:3}
-.ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid currentColor;border-color:color-mix(in srgb,var(--hero-ink) 35%,transparent);background:none;color:var(--hero-ink);display:grid;place-items:center;cursor:pointer;transition:background-color .2s}
-.ctrl button:hover{background:color-mix(in srgb,var(--hero-ink) 10%,transparent)}
+.info .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.info .btn.light{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px rgba(246,234,216,.35)}
+.info .btn.light:hover{background:rgba(246,234,216,.08)}
+.info .status{background:rgba(246,234,216,.08);color:var(--cream)}
+.info .usual{background:rgba(246,234,216,.08);color:var(--cream)}
+.ctrl{position:absolute;left:50%;width:max-content;bottom:clamp(24px,4vh,48px);display:flex;align-items:center;gap:12px;z-index:3}
+.ctrl>button{width:44px;height:44px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px rgba(246,234,216,.25);background:none;color:var(--cream);display:grid;place-items:center;cursor:pointer;transition:background-color .2s}
+.ctrl>button:hover{background:rgba(246,234,216,.08)}
 .ctrl svg{width:18px;height:18px}
-.dots{display:flex;gap:6px}
-.dots b{width:7px;height:7px;border-radius:50%;background:var(--hero-ink);opacity:.25;transition:opacity .3s,width .3s}
-.dots b.on{opacity:1;width:22px;border-radius:4px}
-.ctrl .hint{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:8px;font-size:12px;font-weight:600;opacity:.6;white-space:nowrap}
-@media (max-width:1100px){.info{width:min(320px,30vw)}}
+.thumbs{display:flex;gap:8px}
+.thumbs button{width:58px;height:58px;padding:5px;border:0;border-radius:50%;background:rgba(246,234,216,.05);box-shadow:inset 0 0 0 1px rgba(246,234,216,.1);cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background-color .3s}
+.thumbs button img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.thumbs button[aria-current=true]{transform:scale(1.1);background:rgba(246,234,216,.1);box-shadow:inset 0 0 0 2px var(--cream)}
+.ctrl .hint{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;font-size:12px;font-weight:600;opacity:.45;white-space:nowrap}
+@media (max-width:1100px){.info{width:min(320px,30vw)}.thumbs button{width:48px;height:48px}}
 @media (max-width:900px){
   .hero{min-height:0;padding:0 var(--gut) 40px;display:flex;flex-direction:column}
-  .stage{position:relative;top:auto;left:auto;right:auto;margin:140px calc(-1 * var(--gut)) 0;height:min(112vw,620px);--pw:min(74vw,440px)}
-  .word{top:0}
-  .tray{top:64%;width:120vw}
-  .plates .plate{top:60%}
-  .ctrl{position:relative;left:auto;bottom:auto;margin:4px auto 0}
+  .stage{position:relative;top:auto;left:auto;right:auto;margin:140px calc(-1 * var(--gut)) 0;height:min(112vw,620px);--pw:min(70vw,420px)}
+  .ctrl{position:relative;left:auto;bottom:auto;margin:6px auto 0}
   .ctrl .hint{display:none}
-  .info{position:relative;left:auto;bottom:auto;width:auto;margin-top:22px}
+  .thumbs button{width:44px;height:44px;padding:4px}
+  .ctrl>button{display:none}
+  .info{position:relative;left:auto;bottom:auto;width:auto;margin-top:24px}
   .lede{display:block;margin-bottom:16px}
 }
 /* sunrise: the hero opens on a dawn sky that warms to yolk as the sun climbs the arc */
@@ -320,7 +341,7 @@ body.locked{overflow:hidden}
 .dish.hi .ph{box-shadow:0 0 0 3px var(--ink);transition:box-shadow .3s}
 .flyer{position:absolute;left:0;top:0;z-index:25;display:none;pointer-events:none;overflow:hidden;border-radius:10px;will-change:transform,width,height}
 .flyer img{position:absolute;inset:0;width:100%;height:100%}
-.flyer .a{object-fit:contain;filter:drop-shadow(0 20px 20px rgba(28,20,6,.3))}
+.flyer .a{object-fit:contain}
 .flyer .b{object-fit:cover;opacity:0}
 @media (max-width:640px){.pick{grid-template-columns:minmax(0,1fr)}.pick .ph{max-width:none}}
 </style>
@@ -343,15 +364,18 @@ body.locked{overflow:hidden}
     <span class="lbl" id="sunLbl"></span>
   </div>
   <h1 class="sr">Big Apple Restaurant: big breakfast and lunch, every day from 6 AM to 2 PM in Shrewsbury and Marlborough</h1>
+  <div class="glow" id="glowA" aria-hidden="true"></div><div class="glow" id="glowB" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div>
   <div class="stage" id="stage" role="region" aria-roledescription="carousel" aria-label="Plates from the kitchen">
     <div class="word" aria-hidden="true" id="word"></div>
-    <div class="tray" aria-hidden="true"></div>
+    <div class="rings" aria-hidden="true"><i></i><i></i></div>
+    <div class="turn" aria-hidden="true"></div>
+    <div class="steam" id="steam" aria-hidden="true"><svg viewBox="0 0 20 100"><path d="M10 98c-8-14 8-24 0-38s8-24 0-40"/></svg><svg viewBox="0 0 20 100"><path d="M10 98c8-14-8-24 0-38s-8-24 0-40"/></svg><svg viewBox="0 0 20 100"><path d="M10 98c-6-12 6-22 0-34s6-22 0-36"/></svg></div>
     <div class="plates" id="plates"></div>
     <div class="bits" id="bits" aria-hidden="true"></div>
   </div>
   <div class="info">
     <p class="lede">Breakfast and lunch from scratch, every day 6 AM to 2 PM in Shrewsbury and Marlborough.</p>
-    <p class="dnum" id="dNum" aria-hidden="true">01 / 06</p>
+    <p class="dnum" id="dNum" aria-hidden="true">01 / 05</p>
     <h2 class="dname" id="dName" aria-live="polite">Eggs Benedict</h2>
     <p class="ddesc" id="dDesc"></p>
     <p class="dprice" id="dPrice"></p>
@@ -362,7 +386,7 @@ body.locked{overflow:hidden}
   </div>
   <div class="ctrl">
     <button type="button" id="dPrev" aria-label="Previous plate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <span class="dots" id="dDots" aria-hidden="true"></span>
+    <div class="thumbs" id="thumbs" role="group" aria-label="Pick a plate"></div>
     <button type="button" id="dNext" aria-label="Next plate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <span class="hint" id="dHint">Drag the plates</span>
   </div>
@@ -691,132 +715,142 @@ addEventListener("resize", measure); addEventListener("load", measure); setInter
 const onScroll = () => { ticking = false; const y = scrollY, s = y > heroH - 80, b = y > heroH * .8 && y + vh < docH - 300; if (s !== wS) { top.classList.toggle("solid", s); wS = s; } top.classList.toggle("tint", y > 8 && !s); if (b !== wB) { pbar.classList.toggle("show", b); wB = b; } };
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true}); onScroll();
 
-/* ---------- the pass: their plates turn on a tray. Drag, swipe, arrows or keys; the page takes each plate's colour ---------- */
+/* ---------- the pass, night diner: their plates turn on a chrome turntable. Drag, swipe, arrows, thumbnails or keys.
+   Motion: transform and opacity only, the plates lead, everything else rides along, any move can interrupt the last. ---------- */
 const PASS = [
-  {n:"Eggs Benedict", word:"BENEDICT", img:"hero/eggs-benedict.webp", bg:"#ffc72c", ink:"#1c1406", wd:"#fff0b8", btn:"#d62718",
-   bits:[["potato",-0.62,0.16,86,.9],["potato",0.6,-0.34,64,.5],["parsley",0.58,0.32,96,1.1],["potato",-0.46,-0.44,52,.35]], on:[["potato","Home fries"],["parsley","Parsley"]]},
-  {n:"Chicken & waffles", word:"WAFFLES", img:"hero/chicken-waffles.webp", bg:"#e5892f", ink:"#1c1406", wd:"#f6c27a", btn:"#d62718",
-   bits:[["butter",-0.62,0.16,80,.9],["butter",0.6,-0.34,58,.45]], on:[["butter","Maple butter"]]},
-  {n:"Açaí bowl", word:"AÇAÍ", img:"hero/acai-bowl.webp", bg:"#5a2a6b", ink:"#fff4e2", wd:"#7d4791", btn:"#d62718", desc:"Açaí topped with banana, strawberries, blueberries and granola.",
-   bits:[["strawberry",-0.62,0.16,92,1],["blueberry",0.6,-0.34,70,.5],["banana",0.58,0.32,88,1.1],["blueberry",-0.46,-0.44,50,.35]], on:[["strawberry","Strawberries"],["blueberry","Blueberries"],["banana","Banana"]]},
-  {n:"Veggie burrito", word:"BURRITO", img:"hero/veggie-burrito.webp", bg:"#3f7a3a", ink:"#fff4e2", wd:"#5f9a55", btn:"#d62718",
-   bits:[["pepper",-0.62,0.16,90,1],["potato",0.6,-0.34,64,.5],["pepper",0.58,0.32,70,1.1]], on:[["pepper","Peppers"],["potato","Potato"]]},
-  {n:"Hamburger", word:"BURGER", img:"hero/hamburger.webp", bg:"#d62718", ink:"#fff4e2", wd:"#ec5442", btn:"#1c1406",
-   bits:[["lettuce",-0.62,0.16,96,1],["tomato",0.6,-0.34,70,.5],["cucumber",0.58,0.32,80,1.1]], on:[["lettuce","Lettuce"],["tomato","Tomato"],["cucumber","Pickle"]]}
+  {n:"Eggs Benedict", word:"BENEDICT", img:"hero/eggs-benedict.webp", gc:"#ffab1a", wc:"#ffc94a", hot:true,
+   bits:[["potato",-0.64,0.12,90,.9],["potato",0.62,-0.36,66,.5],["parsley",0.6,0.3,100,1.1],["potato",-0.48,-0.46,52,.35]], on:[["potato","Home fries"],["parsley","Parsley"]]},
+  {n:"Chicken & waffles", word:"WAFFLES", img:"hero/chicken-waffles.webp", gc:"#e8741c", wc:"#ffa152", hot:true,
+   bits:[["butter",-0.64,0.12,84,.9],["butter",0.62,-0.36,60,.45]], on:[["butter","Maple butter"]]},
+  {n:"Açaí bowl", word:"AÇAÍ", img:"hero/acai-bowl.webp", gc:"#a13fd0", wc:"#d391ff", hot:false, desc:"Açaí topped with banana, strawberries, blueberries and granola.",
+   bits:[["strawberry",-0.64,0.12,96,1],["blueberry",0.62,-0.36,74,.5],["banana",0.6,0.3,92,1.1],["blueberry",-0.48,-0.46,54,.35]], on:[["strawberry","Strawberries"],["blueberry","Blueberries"],["banana","Banana"]]},
+  {n:"Veggie burrito", word:"BURRITO", img:"hero/veggie-burrito.webp", gc:"#5fb33a", wc:"#9fe07a", hot:true,
+   bits:[["pepper",-0.64,0.12,94,1],["potato",0.62,-0.36,66,.5],["pepper",0.6,0.3,74,1.1]], on:[["pepper","Peppers"],["potato","Potato"]]},
+  {n:"Hamburger", word:"BURGER", img:"hero/hamburger.webp", gc:"#e5352a", wc:"#ff7a66", hot:true,
+   bits:[["lettuce",-0.64,0.12,100,1],["tomato",0.62,-0.36,74,.5],["cucumber",0.6,0.3,84,1.1]], on:[["lettuce","Lettuce"],["tomato","Tomato"],["cucumber","Pickle"]]}
 ];
 const pass = (() => {
   const stage = document.getElementById("stage"), platesEl = document.getElementById("plates"), bitsEl = document.getElementById("bits"), wordEl = document.getElementById("word");
-  const dots = document.getElementById("dDots"), root = document.documentElement, N = PASS.length, G = !!window.gsap;
-  let cur = 0, busy = false, auto = null, touched = false, bitNodes = [], inView = true, held = false;
-  const two = n => String(n).padStart(2, "0");
-  const mod = n => (n % N + N) % N;
-  platesEl.innerHTML = PASS.map((d, i) => `<button class="plate" type="button" tabindex="${i ? -1 : 0}" aria-label="${esc(d.n)}, ${esc(money(priceOf(d.n)))}. See the dish."><img src="${d.img}" alt="" width="740" height="600" ${i > 1 && i < N - 1 ? 'loading="lazy"' : ""} decoding="async"></button>`).join("");
+  const glows = [document.getElementById("glowA"), document.getElementById("glowB")], steam = document.getElementById("steam"), thumbs = document.getElementById("thumbs");
+  const infoEl = document.querySelector(".hero .info"), ctrlEl = document.querySelector(".hero .ctrl"), N = PASS.length, G = !!window.gsap;
+  let cur = 0, tl = null, auto = null, touched = false, inView = true, held = false, bitNodes = [], bobs = [], glowI = 0, geo = {cx: 0, cy: 0, w: 400};
+  const two = n => String(n).padStart(2, "0"), mod = n => (n % N + N) % N, narrow = () => innerWidth <= 900;
+  platesEl.innerHTML = PASS.map((d, i) => `<button class="plate" type="button" tabindex="${i ? -1 : 0}" aria-label="${esc(d.n)}, ${esc(money(priceOf(d.n)))}. See the dish."><img src="${d.img}" alt="" decoding="async" ${i > 1 && i < N - 1 ? 'loading="lazy"' : ""}></button>`).join("");
   const plates = [...platesEl.children];
-  dots.innerHTML = PASS.map(() => "<b></b>").join("");
-  const narrow = () => innerWidth <= 900;
-  const infoEl = document.querySelector(".hero .info"), trayEl = stage.querySelector(".tray");
-  /* plates sit in the room right of the dish text on wide screens */
-  const cx = () => narrow() ? stage.clientWidth / 2 : (infoEl.offsetLeft + infoEl.offsetWidth + stage.clientWidth) / 2;
+  thumbs.innerHTML = PASS.map((d, i) => `<button type="button" aria-label="${esc(d.n)}" aria-current="${i === 0}"><img src="${d.img}" alt="" decoding="async"></button>`).join("");
+  const thumbBtns = [...thumbs.children];
   const slotOf = i => { let d = mod(i - cur); if (d > N / 2) d -= N; return d; };
-  const place = (d, w) => {
-    const W = innerWidth, a = Math.abs(d), spread = narrow() ? W * .5 : w * .68;
-    return {x: cx() - stage.clientWidth / 2 + d * spread, y: a === 1 ? -w * .22 : a ? -w * .3 : 0, scale: a === 0 ? 1 : a === 1 ? .46 : .3, rotation: d * -6, opacity: a > 1 ? 0 : 1, zIndex: 10 - a};
+  /* all reads happen here, once per layout, never per frame */
+  const measure = () => {
+    const W = stage.clientWidth, H = stage.clientHeight, w = plates[0].offsetWidth || 400;
+    const cx = narrow() ? W / 2 : (infoEl.offsetLeft + infoEl.offsetWidth + W) / 2, cy = H * (narrow() ? .58 : .52);
+    geo = {W, H, w, cx, cy};
+    stage.style.setProperty("--cx", cx + "px"); stage.style.setProperty("--cy", cy + "px");
+    const r = stage.getBoundingClientRect(), hr = stage.parentElement.getBoundingClientRect();
+    glows.forEach(g => { g.style.setProperty("--gx", (r.left - hr.left + cx) + "px"); g.style.setProperty("--gy", (r.top - hr.top + cy) + "px"); g.style.setProperty("--gr", Math.round(w * 1.25) + "px"); });
+    if (!narrow()) ctrlEl.style.left = cx - ctrlEl.offsetWidth / 2 + "px"; else ctrlEl.style.left = "";
   };
-  const pw = () => plates[0].offsetWidth || 400;
-  const ctrlEl = document.querySelector(".hero .ctrl");
-  const layPlates = (dur, dir = 0) => { trayEl.style.left = cx() + "px"; ctrlEl.style.left = narrow() ? "" : cx() - ctrlEl.offsetWidth / 2 + "px"; plates.forEach((el, i) => {
-    const t = place(slotOf(i), pw()); el.tabIndex = slotOf(i) === 0 ? 0 : -1; el.setAttribute("aria-hidden", slotOf(i) === 0 ? "false" : "true");
-    if (!G || !dur) { if (G) gsap.set(el, t); else el.style.transform = `translate(${t.x}px,${t.y}px) scale(${t.scale})`, el.style.opacity = t.opacity, el.style.zIndex = t.zIndex; return; }
-    const wrap = Math.abs(slotOf(i)) === 2 || Math.abs(slotOf(i - dir)) === 2;
-    gsap.to(el, {...t, rotation: t.rotation + (slotOf(i) === 0 ? dir * 360 : 0), duration: dur, ease: "power3.inOut", overwrite: true,
-      onComplete: () => gsap.set(el, {rotation: t.rotation}), ...(wrap ? {opacity: t.opacity, duration: dur * .6} : {})});
-  }); };
-  const fitWord = () => { const max = stage.clientWidth * .94, el = wordEl; el.style.fontSize = "100px"; const sp = el.firstElementChild, w = (sp && sp.getBoundingClientRect().width) || 1; el.style.fontSize = Math.min(narrow() ? 150 : stage.clientHeight * .42, Math.floor(100 * max / w)) + "px"; };
-  const setWord = txt => { wordEl.innerHTML = `<span>${[...txt].map(c => `<i>${esc(c)}</i>`).join("")}</span>`; fitWord(); return wordEl.querySelectorAll("i"); };
+  const place = d => { const a = Math.abs(d), sp = narrow() ? geo.W * .5 : geo.w * .7;
+    return {x: d * sp, y: a === 1 ? -geo.w * .2 : -geo.w * .28, scale: a === 0 ? 1 : a === 1 ? .44 : .3, opacity: a === 0 ? 1 : a === 1 ? .82 : 0, rotation: d * -4, zIndex: 10 - a}; };
+  const layPlates = (dur, ease) => plates.forEach((el, i) => {
+    const s = slotOf(i), t = place(s); if (s === 0) t.y = 0;
+    el.tabIndex = s === 0 ? 0 : -1; el.setAttribute("aria-hidden", s === 0 ? "false" : "true");
+    if (!G || !dur) { if (G) gsap.set(el, t); else Object.assign(el.style, {transform: `translate(${t.x}px,${t.y}px) scale(${t.scale})`, opacity: t.opacity, zIndex: t.zIndex}); return; }
+    gsap.set(el, {zIndex: t.zIndex}); gsap.to(el, {...t, duration: dur, ease, overwrite: true});
+  });
+  const wordHTML = d => `<span>${[...d.word].map(c => `<i>${esc(c)}</i>`).join("")}</span>`;
+  let sizes = [];
+  const fitWords = () => { const keep = wordEl.innerHTML; wordEl.style.fontSize = "100px";
+    sizes = PASS.map(d => { wordEl.innerHTML = wordHTML(d); const w = wordEl.firstElementChild.getBoundingClientRect().width || 1; return Math.min(narrow() ? 150 : geo.H * .4, Math.floor(100 * geo.W * .94 / w)); });
+    wordEl.innerHTML = keep; wordEl.style.fontSize = sizes[cur] + "px"; };
+  const fitWord = fitWords;
+  const setWord = d => { wordEl.style.setProperty("--wc", d.wc); wordEl.innerHTML = wordHTML(d); wordEl.style.fontSize = (sizes[PASS.indexOf(d)] || 200) + "px"; return wordEl.querySelectorAll("i"); };
+  const setGlow = (d, dur) => { const next = glows[1 - glowI], prev = glows[glowI]; next.style.setProperty("--gc", d.gc); glowI = 1 - glowI;
+    if (G && dur) { gsap.to(next, {opacity: 1, duration: dur, ease: "power2.inOut", overwrite: true}); gsap.to(prev, {opacity: 0, duration: dur, ease: "power2.inOut", overwrite: true}); }
+    else { next.style.opacity = 1; prev.style.opacity = 0; } };
+  const groups = PASS.map(d => d.bits.map(([nm, x, y, sz, depth]) => {
+    const el = document.createElement("div"); el.className = "bit"; el.style.visibility = "hidden";
+    el.innerHTML = `<span><img src="hero/bits/${nm}.webp" alt="" decoding="async"></span>`; bitsEl.append(el);
+    el._d = {x, y, sz, depth}; if (G) { el._qx = gsap.quickTo(el.firstChild, "x", {duration: .8, ease: "power3"}); el._qy = gsap.quickTo(el.firstChild, "y", {duration: .8, ease: "power3"}); }
+    return el; }));
+  const placeBits = nodes => { const k = narrow() ? .62 : 1; nodes.forEach(el => { const {x, y, sz, depth} = el._d;
+    el.style.width = sz * k + "px"; el._p = {px: geo.cx + x * geo.w - sz * k / 2, py: geo.cy + y * geo.w - sz * k / 2, depth, r: x * 30, dx: x};
+    if (G) gsap.set(el, {x: el._p.px, y: el._p.py, rotation: el._p.r}); else el.style.transform = `translate(${el._p.px}px,${el._p.py}px)`; }); };
   const makeBits = d => {
-    bitsEl.innerHTML = ""; const W = stage.clientWidth, H = stage.clientHeight, k = narrow() ? .62 : 1;
-    bitNodes = d.bits.map(([nm, x, y, sz, depth]) => {
-      const el = document.createElement("div"); el.className = "bit"; el.style.width = sz * k + "px";
-      el.innerHTML = `<img src="hero/bits/${nm}.webp" alt="" decoding="async">`; bitsEl.append(el);
-      const P = pw(), px = cx() + x * P - sz * k / 2, py = H * (narrow() ? .6 : .54) + y * P - sz * k / 2; el._p = {px, py, depth, r: (x - .5) * 40};
-      if (G) gsap.set(el, {x: px, y: py, rotation: el._p.r}); else el.style.transform = `translate(${px}px,${py}px)`;
-      return el;
-    });
+    bobs.forEach(t => t.kill()); bobs = [];
+    groups.forEach((g, i) => { if (PASS[i] !== d) g.forEach(el => { el.style.visibility = "hidden"; }); });
+    bitNodes = groups[PASS.indexOf(d)]; placeBits(bitNodes); bitNodes.forEach(el => { el.style.visibility = ""; if (G) gsap.set(el, {opacity: 1, scale: 1}); });
   };
+  const bob = () => { bobs.forEach(t => t.kill()); if (!G || reduce) return;
+    bobs = bitNodes.map((el, i) => gsap.to(el, {y: el._p.py + (i % 2 ? 12 : -12), rotation: el._p.r + (i % 2 ? -6 : 6), duration: 2.6 + i * .45, ease: "sine.inOut", yoyo: true, repeat: -1})); };
   const setInfo = d => {
     const it = dishOf(d.n);
     document.getElementById("dNum").textContent = `${two(cur + 1)} / ${two(N)}`;
     document.getElementById("dName").textContent = d.n;
     document.getElementById("dDesc").textContent = (it && it[2]) || d.desc || "";
     document.getElementById("dPrice").textContent = it ? money(it[1]) : "";
-    document.getElementById("dBits").innerHTML = d.on.map(([b, l]) => `<li><img src="hero/bits/${b}.webp" alt="" width="30" height="30">${esc(l)}</li>`).join("");
-    dots.querySelectorAll("b").forEach((b, i) => b.classList.toggle("on", i === cur));
+    document.getElementById("dBits").innerHTML = d.on.map(([b, l]) => `<li><img src="hero/bits/${b}.webp" alt="" width="26" height="26">${esc(l)}</li>`).join("");
+    thumbBtns.forEach((b, i) => b.setAttribute("aria-current", i === cur));
+    steam.classList.toggle("on", !!d.hot);
     stage.dispatchEvent(new CustomEvent("plate", {detail: d}));
   };
-  const setColors = (d, dur) => {
-    const v = {"--hero-bg": d.bg, "--hero-word": d.wd};
-    if (G && dur) gsap.to(root, {...v, duration: dur, ease: "power2.inOut"}); else Object.entries(v).forEach(([k, x]) => root.style.setProperty(k, x));
-    root.style.setProperty("--hero-ink", d.ink); root.style.setProperty("--hero-btn", d.btn);
-    root.style.setProperty("--hero-soft", d.ink === "#1c1406" ? "rgba(255,255,255,.55)" : "rgba(255,244,226,.85)");
-    document.querySelector('meta[name="theme-color"]') && document.querySelector('meta[name="theme-color"]').setAttribute("content", d.bg);
-  };
-  const go = dir => {
-    if (busy) return; busy = true; const d = PASS[mod(cur + dir)], old = PASS[cur]; cur = mod(cur + dir);
-    if (!G || reduce) { setColors(d, 0); setWord(d.word); setInfo(d); layPlates(0); makeBits(d); busy = false; return; }
+  const goTo = target => {
+    target = mod(target); if (target === cur) return;
+    let dir = mod(target - cur); if (dir > N / 2) dir -= N;
+    if (tl) tl.progress(1);                     /* a new move always wins: finish the old one at once */
+    const d = PASS[target]; cur = target;
+    if (!G || reduce) { setGlow(d, 0); setWord(d); setInfo(d); layPlates(0); makeBits(d); return; }
     const oldBits = bitNodes, oldChars = wordEl.querySelectorAll("i"), info = document.querySelectorAll("#dNum,#dName,#dDesc,#dPrice,#dBits");
-    const tl = gsap.timeline({onComplete: () => { busy = false; idleBits(); }});
-    tl.to(oldBits, {x: (i, el) => el._p.px + (el._p.px > stage.clientWidth / 2 ? 160 : -160), y: (i, el) => el._p.py - 60, scale: .4, opacity: 0, duration: .45, ease: "power2.in", stagger: .03}, 0)
-      .to(oldChars, {yPercent: -110, duration: .35, ease: "power2.in", stagger: .025}, 0)
-      .to(info, {opacity: 0, y: -8, duration: .2}, 0)
-      .add(() => setColors(d, .8), .05)
-      .add(() => layPlates(.95, dir), .05)
-      .add(() => { oldBits.forEach(b => b.remove()); const ch = setWord(d.word); gsap.fromTo(ch, {yPercent: 110}, {yPercent: 0, duration: .7, ease: "back.out(1.4)", stagger: .035}); setInfo(d); }, .42)
-      .to(info, {opacity: 1, y: 0, duration: .45, ease: "power2.out", stagger: .04}, .5)
-      .add(() => { makeBits(d); const c = {x: cx(), y: stage.clientHeight * (narrow() ? .6 : .54)};
-        gsap.from(bitNodes, {x: () => c.x, y: () => c.y, scale: .2, opacity: 0, rotation: () => gsap.utils.random(-90, 90), duration: .9, ease: "back.out(1.6)", stagger: .06}); }, .55);
+    tl = gsap.timeline({onComplete: () => { tl = null; bob(); }});
+    tl.to(oldBits, {opacity: 0, scale: .7, duration: .22, ease: "power2.in"}, 0)
+      .to(oldChars, {yPercent: -105, duration: .28, ease: "power2.in", stagger: .012}, 0)
+      .to(info, {opacity: 0, duration: .18, ease: "power1.in"}, 0)
+      .add(() => { layPlates(.85, "power3.inOut"); setGlow(d, .8); }, 0)
+      .add(() => { const ch = setWord(d); setInfo(d); makeBits(d);
+        gsap.fromTo(ch, {yPercent: 105}, {yPercent: 0, duration: .65, ease: "power3.out", stagger: {each: .035, ease: "power1.in"}});
+        gsap.fromTo(info, {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: .45, ease: "power2.out", stagger: .04});
+        gsap.fromTo(bitNodes, {opacity: 0, scale: .6, x: (i, el) => el._p.px - el._p.dx * 60}, {opacity: 1, scale: 1, x: (i, el) => el._p.px, duration: .7, ease: "power3.out", stagger: .06}); }, .3)
+      .to({}, {duration: .75}, .3);
   };
-  /* bits bob on their own and lean away from the pointer */
-  let bobs = [];
-  const idleBits = () => {
-    bobs.forEach(t => t.kill()); if (!G || reduce) return;
-    bobs = bitNodes.map(el => gsap.to(el, {y: el._p.py + gsap.utils.random(-14, 14), rotation: el._p.r + gsap.utils.random(-10, 10), duration: gsap.utils.random(2.2, 3.6), ease: "sine.inOut", yoyo: true, repeat: -1}));
-  };
-  if (!reduce && matchMedia("(hover: hover)").matches) stage.addEventListener("pointermove", e => {
-    const r = stage.getBoundingClientRect(), mx = (e.clientX - r.left) / r.width - .5, my = (e.clientY - r.top) / r.height - .5;
-    bitsEl.style.transform = `translate(${mx * -18}px,${my * -14}px)`;
-    bitNodes.forEach(el => { el.firstChild.style.transform = `translate(${mx * -40 * el._p.depth}px,${my * -30 * el._p.depth}px)`; });
-  });
-  /* drag or swipe */
+  const go = dir => goTo(cur + dir);
+  /* the plates follow the finger a little, then settle or turn */
+  const followX = G ? gsap.quickTo(platesEl, "x", {duration: .35, ease: "power3"}) : () => {};
   let x0 = null, moved = 0;
   stage.addEventListener("pointerdown", e => { if (e.button) return; x0 = e.clientX; moved = 0; });
-  stage.addEventListener("pointermove", e => { if (x0 !== null) moved = e.clientX - x0; });
-  const up = () => { if (x0 === null) return; const m = moved; x0 = null; if (Math.abs(m) > 50) { stop(); go(m < 0 ? 1 : -1); } };
-  stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", () => { x0 = null; });
-  stage.addEventListener("click", e => { if (Math.abs(moved) > 8) return; const b = e.target.closest(".plate"); if (!b) return; const i = plates.indexOf(b), s = slotOf(i);
+  addEventListener("pointermove", e => { if (x0 === null) return; moved = e.clientX - x0; if (Math.abs(moved) > 6) followX(Math.max(-140, Math.min(140, moved * .35))); });
+  const up = () => { if (x0 === null) return; const m = moved; x0 = null; followX(0); if (Math.abs(m) > 50) { stop(); go(m < 0 ? 1 : -1); } };
+  addEventListener("pointerup", up); addEventListener("pointercancel", up);
+  stage.addEventListener("click", e => { if (Math.abs(moved) > 8) return; const b = e.target.closest(".plate"); if (!b) return; const s = slotOf(plates.indexOf(b));
     if (s === 0) { const it = dishOf(PASS[cur].n); if (it) openDish(it[0], it[1], it[2], it[3], b); } else { stop(); go(s); } });
+  /* bits lean away from the pointer: one quickTo per bit, no per-frame style writes of our own */
+  if (G && !reduce && matchMedia("(hover: hover)").matches) stage.addEventListener("pointermove", e => {
+    const mx = (e.clientX - geo.cx - stage.getBoundingClientRect().left) / geo.W, my = (e.clientY - geo.cy - stage.getBoundingClientRect().top) / geo.H;
+    bitNodes.forEach(el => { el._qx(mx * -50 * el._p.depth); el._qy(my * -36 * el._p.depth); });
+  });
   document.getElementById("dNext").onclick = () => { stop(); go(1); };
   document.getElementById("dPrev").onclick = () => { stop(); go(-1); };
+  thumbBtns.forEach((b, i) => b.onclick = () => { stop(); goTo(i); });
   document.getElementById("dOpen").onclick = e => { const it = dishOf(PASS[cur].n); if (it) openDish(it[0], it[1], it[2], it[3], e.currentTarget); };
-  stage.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); stop(); go(e.key === "ArrowRight" ? 1 : -1); setTimeout(() => plates[cur].focus({preventScroll:true}), 500); } });
+  stage.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); stop(); go(e.key === "ArrowRight" ? 1 : -1); setTimeout(() => plates[cur].focus({preventScroll:true}), 450); } });
   if (matchMedia("(hover: none)").matches) document.getElementById("dHint").textContent = "Swipe the plates";
-  /* turns on its own every few seconds until someone takes over */
   const stop = () => { touched = true; clearInterval(auto); };
   new IntersectionObserver(es => { inView = es[0].isIntersecting; }).observe(stage);
-  stage.addEventListener("pointerenter", () => { inView = false; }); stage.addEventListener("pointerleave", () => { inView = true; });
-  const startAuto = () => { if (reduce || touched) return; auto = setInterval(() => { if (inView && !held && !document.hidden && !busy && !document.body.classList.contains("locked")) go(1); }, 6000); };
-  addEventListener("resize", () => { fitWord(); layPlates(0); makeBits(PASS[cur]); idleBits(); });
+  const startAuto = () => { if (reduce || touched) return; clearInterval(auto); auto = setInterval(() => { if (inView && !held && !tl && !document.hidden && !document.body.classList.contains("locked") && x0 === null) go(1); }, 6500); };
+  let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { measure(); fitWord(); layPlates(0); makeBits(PASS[cur]); bob(); }, 120); });
   /* first paint */
-  const d0 = PASS[0]; setColors(d0, 0); setWord(d0.word); setInfo(d0); layPlates(0); makeBits(d0);
-  document.fonts && document.fonts.ready.then(fitWord);
+  measure(); fitWords(); const d0 = PASS[0]; setGlow(d0, 0); setWord(d0); setInfo(d0); layPlates(0); makeBits(d0);
+  document.fonts && document.fonts.ready.then(() => { measure(); fitWords(); });
+  addEventListener("load", () => { measure(); layPlates(0); makeBits(PASS[cur]); if (!tl) bob(); });
   return {
-    hide(){ if (!G) return; gsap.set(plates, {opacity: 0}); gsap.set(bitNodes, {opacity: 0}); gsap.set(wordEl.querySelectorAll("i"), {yPercent: 110}); },
-    enter(){ const tl = gsap.timeline();
-      tl.to(wordEl.querySelectorAll("i"), {yPercent: 0, duration: .7, ease: "back.out(1.4)", stagger: .04}, 0)
-        .add(() => plates.forEach((el, i) => { const t = place(slotOf(i), pw()); gsap.fromTo(el, {y: t.y + 260, opacity: 0, rotation: t.rotation - 40}, {...t, duration: 1.1, ease: "power3.out", delay: Math.abs(slotOf(i)) * .12}); }), .15)
-        .add(() => gsap.fromTo(bitNodes, {scale: .2, opacity: 0}, {scale: 1, opacity: 1, duration: .8, ease: "back.out(1.7)", stagger: .07}), .6);
-      return tl; },
-    idle(){ idleBits(); startAuto(); },
-    front(){ return plates[cur]; }, dish(){ return PASS[cur]; }, busy(){ return busy; }, hold(v){ held = v; }
+    hide(){ if (!G) return; gsap.set(plates, {opacity: 0}); gsap.set(bitNodes, {opacity: 0}); gsap.set(wordEl.querySelectorAll("i"), {yPercent: 105}); gsap.set(glows, {opacity: 0}); },
+    enter(){ const t = gsap.timeline();
+      t.to(glows[glowI], {opacity: 1, duration: 1.2, ease: "power2.out"}, 0)
+       .to(wordEl.querySelectorAll("i"), {yPercent: 0, duration: .8, ease: "power3.out", stagger: {each: .045, ease: "power1.in"}}, .05)
+       .add(() => plates.forEach((el, i) => { const s = slotOf(i), p = place(s); if (s === 0) p.y = 0; gsap.fromTo(el, {y: p.y + 120, opacity: 0}, {...p, duration: 1, ease: "power3.out", delay: Math.abs(s) * .1}); }), .2)
+       .add(() => gsap.fromTo(bitNodes, {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .7, ease: "power3.out", stagger: .07}), .65);
+      return t; },
+    idle(){ bob(); startAuto(); },
+    front(){ return plates[cur]; }, dish(){ return PASS[cur]; }, busy(){ return !!tl; }, hold(v){ held = v; }
   };
 })();
 
