@@ -57,6 +57,7 @@ button{font:inherit;color:inherit}
 .top.tint{background:var(--hero-bg)}
 .top:not(.solid){color:var(--hero-ink);transition:color .4s}
 .top .locs{color:#1c1406}
+.top:not(.solid) .btn.order{background:var(--hero-btn)}
 .top.solid{background:rgba(255,255,255,.97);box-shadow:0 1px 0 var(--line)}
 .logo{display:flex;align-items:center;gap:8px;font-family:var(--big);font-size:22px;white-space:nowrap;flex:none}
 .logo svg{width:28px;height:28px}
@@ -306,6 +307,22 @@ body.locked{overflow:hidden}
 
 .dish .ph.plating{clip-path:circle(34% at 50% 50%)}
 .dish .ph.plating img{transform:scale(1.18)}
+
+/* from up top: the plate you were looking at lands at the head of the menu */
+.pick{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;margin-top:30px;padding:clamp(16px,2vw,22px);border-radius:16px;background:var(--yolk-soft)}
+.pick .ph{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#fde9a6}
+.pick .ph img{width:100%;height:100%;object-fit:cover}
+.pick .from{font-weight:600;font-size:14px;color:var(--ink-2)}
+.pick h3{margin-top:6px;font-family:var(--big);font-weight:400;font-size:clamp(34px,3.4vw,48px);line-height:.95}
+.pick p.d{margin-top:10px;color:var(--ink-2);max-width:34em}
+.pick .pr{margin-top:8px;font-weight:700;font-variant-numeric:tabular-nums}
+.pick .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.dish.hi .ph{box-shadow:0 0 0 3px var(--ink);transition:box-shadow .3s}
+.flyer{position:absolute;left:0;top:0;z-index:25;display:none;pointer-events:none;overflow:hidden;border-radius:10px;will-change:transform,width,height}
+.flyer img{position:absolute;inset:0;width:100%;height:100%}
+.flyer .a{object-fit:contain;filter:drop-shadow(0 20px 20px rgba(28,20,6,.3))}
+.flyer .b{object-fit:cover;opacity:0}
+@media (max-width:640px){.pick{grid-template-columns:minmax(0,1fr)}.pick .ph{max-width:none}}
 </style>
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&]from=table/.test(location.search)) { document.documentElement.classList.add("rise"); setTimeout(() => document.documentElement.classList.remove("rise"), 5000); }</script>
 </head>
@@ -354,7 +371,17 @@ body.locked{overflow:hidden}
 <section class="menu" id="menu" aria-labelledby="h-menu">
   <div class="wrap">
     <h2 class="sec-title big" id="h-menu">The menu</h2>
-    <p class="sec-lede">Straight from the kitchen's own menu, with their photos. Tap a dish for the details, then order it for pickup.</p>
+    <p class="sec-lede">Up top were five of their plates. Here's everything the kitchen makes, with its own photos. Tap a dish for the details, then order it for pickup.</p>
+    <div class="pick" id="pick" aria-live="polite">
+      <div class="ph"><img id="pkImg" alt="" width="600" height="600" decoding="async"></div>
+      <div>
+        <p class="from">The plate you were just looking at</p>
+        <h3 id="pkName">Eggs Benedict</h3>
+        <p class="d" id="pkDesc"></p>
+        <p class="pr" id="pkPrice"></p>
+        <div class="row"><a class="btn order" href="#">Order pickup</a><button class="btn light" type="button" id="pkFind">Find it in the menu</button></div>
+      </div>
+    </div>
     <div class="bar-wrap">
       <div class="meal" role="group" aria-label="Breakfast or lunch"><span class="pill" id="mealPill"></span><button type="button" data-meal="Breakfast" aria-pressed="true">Breakfast</button><button type="button" data-meal="Lunch" aria-pressed="false">Lunch</button></div>
       <div class="chips" id="chips"></div>
@@ -675,14 +702,12 @@ const PASS = [
   {n:"Veggie burrito", word:"BURRITO", img:"hero/veggie-burrito.webp", bg:"#3f7a3a", ink:"#fff4e2", wd:"#5f9a55", btn:"#d62718",
    bits:[["pepper",-0.62,0.16,90,1],["potato",0.6,-0.34,64,.5],["pepper",0.58,0.32,70,1.1]], on:[["pepper","Peppers"],["potato","Potato"]]},
   {n:"Hamburger", word:"BURGER", img:"hero/hamburger.webp", bg:"#d62718", ink:"#fff4e2", wd:"#ec5442", btn:"#1c1406",
-   bits:[["lettuce",-0.62,0.16,96,1],["tomato",0.6,-0.34,70,.5],["cucumber",0.58,0.32,80,1.1]], on:[["lettuce","Lettuce"],["tomato","Tomato"],["cucumber","Pickle"]]},
-  {n:"Fruit parfait", word:"PARFAIT", img:"hero/fruit-parfait.webp", bg:"#f4a2b4", ink:"#1c1406", wd:"#ffd2dc", btn:"#d62718", desc:"Banana, strawberries and blueberries over the top.",
-   bits:[["strawberry",-0.62,0.16,86,1],["banana",0.6,-0.34,70,.5],["blueberry",0.58,0.32,64,1.1]], on:[["strawberry","Strawberries"],["banana","Banana"],["blueberry","Blueberries"]]}
+   bits:[["lettuce",-0.62,0.16,96,1],["tomato",0.6,-0.34,70,.5],["cucumber",0.58,0.32,80,1.1]], on:[["lettuce","Lettuce"],["tomato","Tomato"],["cucumber","Pickle"]]}
 ];
 const pass = (() => {
   const stage = document.getElementById("stage"), platesEl = document.getElementById("plates"), bitsEl = document.getElementById("bits"), wordEl = document.getElementById("word");
   const dots = document.getElementById("dDots"), root = document.documentElement, N = PASS.length, G = !!window.gsap;
-  let cur = 0, busy = false, auto = null, touched = false, bitNodes = [], inView = true;
+  let cur = 0, busy = false, auto = null, touched = false, bitNodes = [], inView = true, held = false;
   const two = n => String(n).padStart(2, "0");
   const mod = n => (n % N + N) % N;
   platesEl.innerHTML = PASS.map((d, i) => `<button class="plate" type="button" tabindex="${i ? -1 : 0}" aria-label="${esc(d.n)}, ${esc(money(priceOf(d.n)))}. See the dish."><img src="${d.img}" alt="" width="740" height="600" ${i > 1 && i < N - 1 ? 'loading="lazy"' : ""} decoding="async"></button>`).join("");
@@ -706,7 +731,7 @@ const pass = (() => {
     gsap.to(el, {...t, rotation: t.rotation + (slotOf(i) === 0 ? dir * 360 : 0), duration: dur, ease: "power3.inOut", overwrite: true,
       onComplete: () => gsap.set(el, {rotation: t.rotation}), ...(wrap ? {opacity: t.opacity, duration: dur * .6} : {})});
   }); };
-  const fitWord = () => { const max = stage.clientWidth * .94, el = wordEl; el.style.fontSize = "100px"; const sp = el.firstElementChild, w = (sp && sp.getBoundingClientRect().width) || 1; el.style.fontSize = Math.min(narrow() ? 150 : 420, Math.floor(100 * max / w)) + "px"; };
+  const fitWord = () => { const max = stage.clientWidth * .94, el = wordEl; el.style.fontSize = "100px"; const sp = el.firstElementChild, w = (sp && sp.getBoundingClientRect().width) || 1; el.style.fontSize = Math.min(narrow() ? 150 : stage.clientHeight * .42, Math.floor(100 * max / w)) + "px"; };
   const setWord = txt => { wordEl.innerHTML = `<span>${[...txt].map(c => `<i>${esc(c)}</i>`).join("")}</span>`; fitWord(); return wordEl.querySelectorAll("i"); };
   const makeBits = d => {
     bitsEl.innerHTML = ""; const W = stage.clientWidth, H = stage.clientHeight, k = narrow() ? .62 : 1;
@@ -726,6 +751,7 @@ const pass = (() => {
     document.getElementById("dPrice").textContent = it ? money(it[1]) : "";
     document.getElementById("dBits").innerHTML = d.on.map(([b, l]) => `<li><img src="hero/bits/${b}.webp" alt="" width="30" height="30">${esc(l)}</li>`).join("");
     dots.querySelectorAll("b").forEach((b, i) => b.classList.toggle("on", i === cur));
+    stage.dispatchEvent(new CustomEvent("plate", {detail: d}));
   };
   const setColors = (d, dur) => {
     const v = {"--hero-bg": d.bg, "--hero-word": d.wd};
@@ -777,7 +803,7 @@ const pass = (() => {
   const stop = () => { touched = true; clearInterval(auto); };
   new IntersectionObserver(es => { inView = es[0].isIntersecting; }).observe(stage);
   stage.addEventListener("pointerenter", () => { inView = false; }); stage.addEventListener("pointerleave", () => { inView = true; });
-  const startAuto = () => { if (reduce || touched) return; auto = setInterval(() => { if (inView && !document.hidden && !busy && !document.body.classList.contains("locked")) go(1); }, 6000); };
+  const startAuto = () => { if (reduce || touched) return; auto = setInterval(() => { if (inView && !held && !document.hidden && !busy && !document.body.classList.contains("locked")) go(1); }, 6000); };
   addEventListener("resize", () => { fitWord(); layPlates(0); makeBits(PASS[cur]); idleBits(); });
   /* first paint */
   const d0 = PASS[0]; setColors(d0, 0); setWord(d0.word); setInfo(d0); layPlates(0); makeBits(d0);
@@ -789,8 +815,52 @@ const pass = (() => {
         .add(() => plates.forEach((el, i) => { const t = place(slotOf(i), pw()); gsap.fromTo(el, {y: t.y + 260, opacity: 0, rotation: t.rotation - 40}, {...t, duration: 1.1, ease: "power3.out", delay: Math.abs(slotOf(i)) * .12}); }), .15)
         .add(() => gsap.fromTo(bitNodes, {scale: .2, opacity: 0}, {scale: 1, opacity: 1, duration: .8, ease: "back.out(1.7)", stagger: .07}), .6);
       return tl; },
-    idle(){ idleBits(); startAuto(); }
+    idle(){ idleBits(); startAuto(); },
+    front(){ return plates[cur]; }, dish(){ return PASS[cur]; }, busy(){ return busy; }, hold(v){ held = v; }
   };
+})();
+
+/* ---------- from up top: the plate in front rides down with you and lands at the head of the menu ---------- */
+(() => {
+  const stageEl = document.getElementById("stage"), pick = document.getElementById("pick"), pkImg = document.getElementById("pkImg"), ph = pick.querySelector(".ph");
+  let flying = false;
+  const mealOf = name => Object.keys(MENU).find(m => MENU[m].some(([, its]) => its.some(it => it[0] === name)));
+  const fill = d => { const it = dishOf(d.n); if (!it) return; pkImg.removeAttribute("srcset"); setImg(pkImg, it[3], 600, true); pkImg.alt = it[0];
+    document.getElementById("pkName").textContent = it[0]; document.getElementById("pkDesc").textContent = it[2] || d.desc || ""; document.getElementById("pkPrice").textContent = money(it[1]); };
+  fill(pass.dish()); stageEl.addEventListener("plate", e => { if (!flying) fill(e.detail); });
+  document.getElementById("pkFind").onclick = () => {
+    const n = pass.dish().n, m = mealOf(n); if (m && m !== meal) { const b = mealBtns.find(x => x.dataset.meal === m); b && b.click(); }
+    requestAnimationFrame(() => { const t = [...cats.querySelectorAll(".dish")].find(x => flat[+x.dataset.i][0] === n); if (!t) return;
+      t.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "center"}); t.classList.add("hi"); setTimeout(() => t.classList.remove("hi"), 2600); t.focus({preventScroll:true}); });
+  };
+  if (reduce || !window.gsap) return;
+  const fly = document.createElement("div"); fly.className = "flyer"; fly.setAttribute("aria-hidden", "true");
+  fly.innerHTML = '<img alt="" class="a" decoding="async"><img alt="" class="b" decoding="async">'; document.body.append(fly);
+  const [ia, ib] = fly.querySelectorAll("img"), ease = gsap.parseEase("power2.inOut");
+  let plate = null, sm = 0, raf = 0, shown = false;
+  const lerp = (a, b, t) => a + (b - a) * t, clamp = v => Math.min(1, Math.max(0, v));
+  const doc = el => { const r = el.getBoundingClientRect(); return {x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height}; };
+  const land = () => { if (shown) { fly.style.display = "none"; shown = false; } };
+  const park = () => { land(); if (plate) plate.style.visibility = ""; pkImg.style.opacity = ""; plate = null; flying = false; pass.hold(false); };
+  const frame = () => {
+    raf = 0;
+    if (innerWidth <= 900) { sm = 0; park(); return; }   /* on phones the dish text sits under the plate, so the card just waits below */
+    if (!plate) { if (scrollY < 4 || pass.busy()) { sm = 0; return; } plate = pass.front(); fill(pass.dish()); ia.src = plate.querySelector("img").src; ib.src = pkImg.currentSrc || pkImg.src; }
+    const f = doc(plate), t = doc(ph), a = Math.max(20, f.y - innerHeight * .2), b = t.y - innerHeight * .3;
+    const goal = b - a < 160 ? 0 : clamp((scrollY - a) / (b - a));
+    sm += (goal - sm) * .22; if (Math.abs(goal - sm) < .002) sm = goal; else raf = requestAnimationFrame(frame);
+    if (sm <= 0) { park(); return; }
+    flying = true; pass.hold(true); plate.style.visibility = "hidden"; pkImg.style.opacity = "0";
+    if (sm >= 1) { land(); pkImg.style.opacity = ""; return; }
+    if (!shown) { fly.style.display = "block"; shown = true; }
+    const e = ease(sm), lift = Math.sin(Math.PI * e);
+    fly.style.width = lerp(f.w, t.w, e) + "px"; fly.style.height = lerp(f.h, t.h, e) + "px";
+    fly.style.transform = `translate(${lerp(f.x, t.x, e)}px,${lerp(f.y, t.y, sm)}px) rotate(${lift * -8}deg) scale(${1 + lift * .05})`;
+    fly.style.borderRadius = e > .6 ? "10px" : "0";
+    ia.style.opacity = 1 - clamp((e - .55) / .3); ib.style.opacity = clamp((e - .55) / .3);
+  };
+  const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  addEventListener("scroll", go, {passive:true}); addEventListener("resize", go);
 })();
 
 /* ---------- the opening: sunrise. Dawn sky, the arc draws, the sun climbs to right now, the sky warms to yolk, the words come up ---------- */
